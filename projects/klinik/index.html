@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Körfez Diş Kliniği | Ana Sayfa</title>
+<meta name="description" content="Körfez Diş Kliniği, Karşıyaka İzmir. Konsept tasarım.">
+<meta name="theme-color" content="#e4f3ec">
+<style>
+:root{--bg:#e4f3ec;--card:#fbfffd;--mint:#cdeee1;--mint2:#a9dccb;--sky:#d6ebf5;--teal:#1b7f78;--tealD:#14625d;--ink:#0f2a43;--mut:#4d6376;--line:#d3e7df;--r:26px;
+--sans:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{font-family:var(--sans);line-height:1.15;letter-spacing:-.015em;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:0 auto}
+.brand{color:var(--ink);display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.15rem/1.1 var(--sans);min-height:44px}
+.brand small{display:block;font:500 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:none}
+.side{position:sticky;top:20px;height:calc(100vh - 40px);height:calc(100dvh - 40px);background:var(--card);border-radius:32px;padding:22px 16px 18px;display:flex;flex-direction:column;gap:26px}
+.side .brand{padding:0 8px}
+nav{position:relative;display:flex;flex-direction:column;gap:6px}
+nav a{position:relative;z-index:1;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 16px;border-radius:20px;text-decoration:none;color:var(--mut);font:600 1.02rem var(--sans);transition:color .3s}
+nav a[aria-current=page]{color:var(--ink)}
+.ind{position:absolute;left:0;top:0;border-radius:20px;background:var(--mint);z-index:0}
+.ind.mv{transition:transform .45s cubic-bezier(.3,.8,.3,1),width .3s,height .3s}
+.sfoot{margin-top:auto;display:grid;gap:12px}
+.sfoot .tiny{padding:0 8px}
+.tiny{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.top{display:none}
+main{min-width:0;padding-bottom:20px}
+.panel{display:none;max-width:1080px}
+.panel.on{display:block;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateX(var(--dx,24px))}to{opacity:1;transform:none}}
+@keyframes fx{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx{animation:fx .4s cubic-bezier(.2,.8,.2,1)}
+.ph{margin:6px 4px 22px}
+.ph h1{font-size:clamp(1.8rem,5.5vw,2.5rem)}
+.ph p{color:var(--mut);margin-top:8px;max-width:56ch}
+.card{background:var(--card);border-radius:var(--r);padding:24px}
+.eyebrow{font:700 .76rem/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font:600 1rem var(--sans);text-decoration:none;border:0;transition:transform .25s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.t{background:var(--teal)}
+.btn[disabled]{opacity:.45}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+.hg{display:grid;gap:16px}
+.greet{background:var(--sky);display:flex;gap:20px;align-items:center;justify-content:space-between}
+.greet h1{font-size:clamp(1.8rem,6vw,2.7rem)}
+.greet p{color:var(--mut);margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--card);font:600 .92rem var(--sans)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+.pill.c i{background:#c9885a}
+.dtile{flex:none;width:96px;border-radius:24px;background:var(--card);text-align:center;padding:12px 0 14px;font-family:var(--sans)}
+.dtile small{display:block;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.dtile b{display:block;font-size:2.6rem;line-height:1.05}
+.dtile span{font-size:.85rem;color:var(--mut)}
+.qz h2{font-size:1.5rem;margin-bottom:4px}
+.qz .sub{color:var(--mut);font-size:.98rem}
+.pr{display:flex;gap:6px;margin:18px 0 6px}
+.pr i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.pr i.pf{background:var(--teal)}
+.opt{display:flex;width:100%;align-items:center;gap:14px;min-height:56px;margin-top:10px;padding:10px 16px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font:600 1rem/1.3 var(--sans);text-align:left;transition:transform .2s}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:.85rem}
+.opt:active{transform:scale(.985);background:var(--mint)}
+@media(hover:hover){.opt:hover{border-color:var(--teal)}}
+.lnk{background:none;border:0;min-height:44px;padding:0 4px;color:var(--teal);font-weight:600;margin-top:6px}
+.res{display:grid;gap:14px}
+.res .sc{width:100%;max-width:300px;border-radius:20px;background:var(--mint)}
+.res h3{font-size:1.45rem}
+.res p{color:var(--mut)}
+.note{font-size:.85rem;color:var(--mut)}
+.side2{display:grid;gap:16px;align-content:start}
+.mini h3{font-size:1.15rem}
+.mini .big{font:700 1.6rem/1.15 var(--sans);margin:6px 0 4px}
+.mini p{color:var(--mut);font-size:.98rem}
+.mini.m{background:var(--mint)}
+.hrs{list-style:none;padding:0;margin-top:10px;display:grid;gap:4px;font-size:.98rem}
+.hrs li{display:flex;justify-content:space-between;gap:8px}
+.hrs span{color:var(--mut)}
+@media(min-width:1000px){.hg{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hg .w{grid-column:1/-1}}
+
+.sc{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:2/1;background:var(--mint);user-select:none;-webkit-user-select:none}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .a{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .b use{fill:#e4cd86;stroke:#bfa95f;stroke-width:1.2}
+.ba .a use{fill:#fff;stroke:#c3dcd3;stroke-width:1.2}
+.hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:0;pointer-events:none}
+.hd::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff}
+.hd i{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(15,42,67,.25);display:grid;place-items:center;color:var(--ink)}
+.rng{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
+.rng::-moz-range-thumb{width:2px;height:100%;border:0}
+.rng:focus-visible+.hd i{outline:3px solid var(--teal)}
+.tag{position:absolute;top:12px;padding:6px 12px;border-radius:999px;background:rgba(15,42,67,.82);color:#fff;font:700 .72rem/1 var(--sans);letter-spacing:.1em;pointer-events:none}
+.acc{background:var(--card);border-radius:24px;margin-top:10px;overflow:hidden}
+.acc>button{display:flex;width:100%;align-items:center;gap:14px;min-height:76px;padding:12px 16px;background:none;border:0;text-align:left}
+.acc .th{flex:none;width:72px;height:36px;border-radius:12px;background:var(--mint)}
+.acc .th svg{width:100%;height:100%}
+.acc .tx{flex:1;min-width:0}
+.acc h3{font-size:1.1rem}
+.acc small{color:var(--mut);font-size:.88rem}
+.acc .ch{transition:transform .3s;color:var(--teal)}
+.acc.open .ch{transform:rotate(180deg)}
+.ab{display:none;padding:2px 18px 22px}
+.acc.open .ab{display:grid;gap:14px;animation:fx .4s}
+.ab .sc{width:100%;max-width:420px;border-radius:20px;background:var(--mint)}
+.ab p{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 14px;border-radius:999px;background:var(--mint);font:600 .88rem var(--sans)}
+.tg{display:grid;gap:16px}
+@media(min-width:1000px){.tg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}.tg .acc:first-child{margin-top:0}}
+
+.bk{display:grid;gap:16px}
+@media(min-width:1000px){.bk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ch2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ch2 h2{font-size:1.35rem}
+.nb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.nb:disabled{opacity:.35}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal b{font:700 .78rem var(--sans);color:var(--mut);padding:6px 0}
+.d{min-height:46px;border-radius:15px;border:0;background:transparent;font:600 1rem var(--sans);position:relative}
+.d:disabled{color:#9fb1bd;opacity:.55;cursor:default}
+.d[aria-pressed=true]{background:var(--ink);color:#fff}
+.d.today::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--teal)}
+.d[aria-pressed=true].today::after{background:#fff}
+@media(hover:hover){.d:not(:disabled):not([aria-pressed=true]):hover{background:var(--mint)}}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slot{min-height:46px;min-width:80px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 1rem var(--sans)}
+.slot[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.slot:disabled{text-decoration:line-through;color:#9fb1bd;background:transparent}
+label{display:block;font:600 .95rem var(--sans);margin-top:14px}
+input,select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;font-size:16px;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f2a43' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.err{color:#a4452b;font-weight:600;font-size:.95rem;min-height:1.4em;margin-top:12px}
+.done{text-align:left;display:none}
+.done.on{display:block;animation:fx .5s}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.ok .ic{width:32px;height:32px;stroke-width:2.6}
+.sum{margin:18px 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum span{color:var(--mut)}
+.sum b{text-align:right}
+
+
+
+.tm{display:grid;gap:16px}
+@media(min-width:700px){.tm{grid-template-columns:1fr 1fr}}
+.doc svg{width:96px;height:96px;margin-bottom:14px}
+.doc h3{font-size:1.25rem}
+.doc .r{color:var(--teal);font-weight:600;font-size:.95rem;margin:2px 0 10px}
+.doc p{color:var(--mut)}
+.doc .chips{margin-top:14px}
+.mfoot{display:none;text-align:center;padding:14px}
+
+@media(max-width:899px){
+.app{display:block;padding:0 16px}
+.side{display:contents}
+.side .brand,.sfoot{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.top .call{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+nav{position:fixed;z-index:10;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));height:68px;flex-direction:row;gap:0;padding:4px;background:var(--card);border-radius:28px;box-shadow:0 10px 30px -8px rgba(15,42,67,.28)}
+nav a{flex:1;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0;min-height:60px;font-size:.78rem;border-radius:22px}
+.ind{top:4px;left:4px;border-radius:22px}
+main{padding-bottom:104px}
+.mfoot{display:block}
+.card{padding:20px}
+.greet{flex-direction:row}
+.dtile{width:78px}
+.dtile b{font-size:2.1rem}
+}
+@media(max-width:400px){.cal{column-gap:0}.card.cs{margin:0 -12px;padding:18px 4px}.cs .ch2{padding:0 12px}.app{padding:0 12px}.card{padding:18px}.dtile{display:none}.panel .ph{margin-left:2px}}
+@media(prefers-reduced-motion:reduce){.panel.on,.fx,.done.on,.acc.open .ab{animation:none}.ind.mv,.ch,.btn,.opt,nav a{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="th" viewBox="0 0 40 50"><path d="M6 12c0-8 8-10 14-8 6-2 14 0 14 8 0 8-4 12-5 20-1 8-2 14-5 14s-3-8-4-8-1 8-4 8-4-6-5-14C10 24 6 20 6 12z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7 4C5 4 3.500 5.500 3.500 8c0 2.500 1.500 3.500 2 6 .4 2.500.8 5 2.200 5 1.200 0 1.300-3.500 2.300-3.500s1.100 3.500 2.300 3.500c1.400 0 1.800-2.500 2.200-5 .5-2.500 2-3.500 2-6 0-2.500-1.500-4-3.500-4-1.500 0-2 .8-3.500.8S8.500 4 7 4z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2.500 20c.5-3.500 3-5.500 6.500-5.500s6 2 6.500 5.500M16 5a3 3 0 010 6M18 14.500c2 .6 3 2.500 3.500 5"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-lr" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+</defs></svg>
+
+<div class="app">
+<header class="top"><a class="brand" href="#/ana"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tooth"/></svg></span><span>Körfez<small>Diş Kliniği</small></span></a><a class="call" href="tel:+902320000000" aria-label="Kliniği ara"><svg class="ic"><use href="#i-tel"/></svg></a></header>
+<aside class="side">
+<a class="brand" href="#/ana"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tooth"/></svg></span><span>Körfez<small>Diş Kliniği</small></span></a>
+<nav aria-label="Ana gezinme"><span class="ind" id="ind"></span>
+<a href="#/ana"><svg class="ic"><use href="#i-home"/></svg>Ana Sayfa</a>
+<a href="#/tedaviler"><svg class="ic"><use href="#i-tooth"/></svg>Tedaviler</a>
+<a href="#/randevu"><svg class="ic"><use href="#i-cal"/></svg>Randevu</a>
+<a href="#/ekip"><svg class="ic"><use href="#i-team"/></svg>Ekip</a>
+</nav>
+<div class="sfoot"><a class="btn t" href="tel:+902320000000"><svg class="ic"><use href="#i-tel"/></svg>0232 000 00 00</a><p class="tiny">Konsept tasarım<br>Kurgusal işletme</p></div>
+</aside>
+
+<main id="main">
+<section class="panel on" data-p="ana" data-t="Ana Sayfa" aria-label="Ana Sayfa">
+<div class="hg">
+<div class="card greet w"><div><h1 tabindex="-1" id="gr">Merhaba</h1><p>Karşıyaka, İzmir. Sakin bir ziyaret için buradayız.</p><span class="pill" id="st"><i></i><span></span></span></div><div class="dtile" aria-hidden="true"><small id="dm"></small><b id="dd"></b><span id="dw"></span></div></div>
+<div class="card qz" id="qz" aria-live="polite"></div>
+<div class="side2">
+<div class="card mini m"><span class="eyebrow">Sıradaki uygun gün</span><div class="big" id="nx"></div><p>Saatleri görmek için dokunun.</p><div class="row"><button class="btn" id="nxb" type="button">Saat seç</button></div></div>
+<div class="card mini"><h3>Çalışma saatleri</h3><ul class="hrs"><li><span>Pazartesi - Cuma</span>09:00 - 19:00</li><li><span>Cumartesi</span>09:00 - 14:00</li><li><span>Pazar</span>Kapalı</li></ul><div class="row"><a class="btn o" href="tel:+902320000000">Acil durum: Ara</a></div></div>
+</div></div>
+</section>
+
+<section class="panel" data-p="tedaviler" data-t="Tedaviler" aria-label="Tedaviler">
+<div class="ph"><h1 tabindex="-1">Tedaviler</h1><p>Bir başlığa dokunarak süreci, süreyi ve ne beklemeniz gerektiğini görün.</p></div>
+<div class="tg"><div class="card"><span class="eyebrow">Beyazlatma etkisi</span><div class="ba" id="ba"><input class="rng" id="rng" type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma çubuğu"><div class="hd"><i><svg class="ic"><use href="#i-lr"/></svg></i></div><span class="tag" style="left:12px">ÖNCE</span><span class="tag" style="right:12px">SONRA</span></div><p class="note" style="margin-top:12px">Çubuğu sürükleyin. Çizim temsilidir, sonuç kişiden kişiye değişir.</p></div>
+<div id="acc"></div></div>
+</section>
+
+<section class="panel" data-p="randevu" data-t="Randevu" aria-label="Randevu">
+<div class="ph"><h1 tabindex="-1">Randevu</h1><p>Gün ve saat seçin, bilgilerinizi bırakın. Biz sizi arayıp teyit ederiz.</p></div>
+<div class="bk" id="bk">
+<div class="card cs"><div class="ch2"><button class="nb" id="pv" type="button" aria-label="Önceki ay"><svg class="ic"><use href="#i-l"/></svg></button><h2 id="mt" aria-live="polite"></h2><button class="nb" id="nt" type="button" aria-label="Sonraki ay"><svg class="ic"><use href="#i-r"/></svg></button></div><div class="cal" id="cal"></div></div>
+<form class="card" id="fm" novalidate><span class="eyebrow">Saat ve bilgiler</span><h2 id="sh" style="font-size:1.2rem">Önce bir gün seçin</h2><div class="slots" id="sl" role="group" aria-label="Saatler"></div>
+<label for="tn">Tedavi</label><select id="tn"></select>
+<label for="dn">Hekim</label><select id="dn"></select>
+<label for="nm">Ad Soyad</label><input id="nm" autocomplete="name" placeholder="Adınız Soyadınız">
+<label for="ph">Telefon</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
+<p class="err" id="er" role="alert"></p>
+<button class="btn t" type="submit" style="width:100%">Randevuyu Onayla</button></form>
+<div class="card done w" id="dn2" tabindex="-1"></div>
+</div>
+</section>
+
+<section class="panel" data-p="ekip" data-t="Ekip" aria-label="Ekip">
+<div class="ph"><h1 tabindex="-1">Ekibimiz</h1><p>Küçük, birbirini tanıyan bir ekip. Her hasta aynı hekimle devam eder.</p></div>
+<div class="tm" id="tm"></div>
+</section>
+<p class="tiny mfoot">Konsept tasarım. Kurgusal işletme.</p>
+</main>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var DY=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],MO=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function fd(d){return d.getDate()+' '+MO[d.getMonth()]+' '+DY[d.getDay()]}
+function hrs(d){var w=d.getDay();return w?[9,w==6?14:19]:null}
+var U=function(a){return'<use href="#th" '+a+'/>'};
+var SP='<path d="M%x %yl3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#1b7f78" stroke="none"/>';
+var T=[
+{n:'Muayene ve Temizlik',d:'Genel kontrol, dijital görüntüleme ve diş taşı temizliği. Her şeyin başladığı adım.',m:['30 - 45 dk','1 seans','Ağrısız'],g:U('x="70" y="22" width="56" height="70"')+'<circle cx="150" cy="58" r="26" fill="#d6ebf5" stroke="#1b7f78"/><path d="M169 77l22 22" stroke="#1b7f78" stroke-width="6" stroke-linecap="round"/>',w:'Rutin kontrol, tarama ve temizlik ihtiyacınız için en iyi başlangıç.'},
+{n:'Diş Beyazlatma',d:'Mineye zarar vermeyen jel ve ışık destekli profesyonel beyazlatma. Hassasiyet için koruyucu uygulama yapılır.',m:['60 dk','1 - 2 seans','Hassasiyet kontrollü'],g:U('x="92" y="20" width="60" height="75"')+SP.replace('%x','52').replace('%y','38')+SP.replace('%x','184').replace('%y','26')+SP.replace('%x','174').replace('%y','80'),w:'Dişlerinizin rengi sizi rahatsız ediyorsa, hızlı ve görünür sonuç için uygun.'},
+{n:'Şeffaf Plak',d:'Tel olmadan, çıkarılabilir şeffaf plaklarla diş dizilimini kademeli olarak düzeltme.',m:['6 - 14 ay','2 aylık kontroller','Fark edilmez'],g:U('x="22" y="52" width="38" height="48"')+U('x="62" y="44" width="38" height="48"')+U('x="102" y="40" width="38" height="48"')+U('x="142" y="44" width="38" height="48"')+U('x="182" y="52" width="38" height="48"')+'<path d="M16 60c40-24 168-24 208 0" fill="none" stroke="#1b7f78" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>',w:'Dişlerinizin dizilimi sizi rahatsız ediyorsa ve tel istemiyorsanız iyi bir seçenek.'},
+{n:'İmplant',d:'Eksik dişin yerine titanyum kök ve porselen kuron. Doğal görünür, çiğneme gücünü geri kazandırır.',m:['2 - 4 ay','2 - 3 seans','Lokal anestezi'],g:'<path d="M92 36c0-14 14-18 28-13 14-5 28-1 28 13 0 10-6 16-12 18h-32c-6-2-12-8-12-18z"/><rect x="110" y="56" width="20" height="12" rx="3" fill="#cdeee1"/><path d="M108 70h24l-4 34h-16z" fill="#a9dccb"/><path d="M110 80h20M111 88h18M113 96h14" fill="none" stroke-width="2.500"/>',w:'Eksik ya da kırık dişiniz için kalıcı bir çözüm arıyorsanız doğru yön.'},
+{n:'Kanal Tedavisi',d:'Mikroskop destekli, çoğu zaman tek seansta tamamlanan kanal tedavisi. Amaç dişi çekmeden kurtarmak.',m:['60 - 90 dk','1 - 2 seans','Anestezi ile ağrısız'],g:U('x="84" y="14" width="72" height="90"')+'<path d="M113 50v36M129 50v36" fill="none" stroke="#1b7f78" stroke-width="4" stroke-linecap="round"/>',w:'Ağrı ya da hassasiyet varsa dişin kurtarılabilmesi için önce bir değerlendirme gerekir.'},
+{n:'Estetik Diş Hekimliği',d:'Lamine, bonding ve gülüş tasarımı. Yüzünüze ve kişiliğinize uyan doğal bir gülüş.',m:['2 - 3 seans','Plan önceden gösterilir','Doğal sonuç'],g:U('x="76" y="30" width="44" height="55"')+U('x="120" y="30" width="44" height="55"')+'<path d="M58 98c40 22 84 22 124 0" fill="none" stroke="#1b7f78" stroke-width="4" stroke-linecap="round"/>'+SP.replace('%x','178').replace('%y','22'),w:'Görünümü hızlı ve doğal biçimde iyileştirmek istiyorsanız uygun.'}
+];
+function scene(i,c){return'<svg class="sc" viewBox="0 0 240 120" role="img" aria-label="'+T[i].n+' çizimi"'+(c?' style="max-width:300px"':'')+'>'+T[i].g+'</svg>'}
+var DR=[{n:'Dr. Elif Yaman',r:'Baş hekim. İmplant ve estetik',b:'On iki yıllık deneyimle gülüş tasarımı ve implant uygular. Her planı önce size çizerek anlatır.',dy:'Pzt, Çar, Cum',c:['#a9dccb','#0f2a43','#1b7f78']},
+{n:'Dr. Can Özkaya',r:'Ortodonti ve şeffaf plak',b:'Yetişkinler için tel kullanmayan tedavilere odaklanır. Kontroller kısa ve düzenlidir.',dy:'Sal, Per, Cmt',c:['#f0e3cf','#3a2a22','#0f2a43']},
+{n:'Dr. Selin Aksoy',r:'Çocuk diş hekimliği ve kanal',b:'Küçük hastalarla oyunla başlar. Kanal tedavilerinde mikroskop kullanır.',dy:'Pzt, Sal, Per',c:['#cfe0f0','#6b4a3a','#14625d']},
+{n:'Ayşe Demir',r:'Hasta koordinatörü',b:'Randevu, ödeme planı ve sigorta sorularınızda ilk muhatabınız.',dy:'Hafta içi 09 - 19',c:['#dff0e8','#243b53','#7aa9a0']}];
+function av(c){return'<svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="52" fill="'+c[0]+'"/><circle cx="52" cy="40" r="17" fill="'+c[1]+'"/><path d="M18 96c2-22 16-30 34-30s32 8 34 30a52 52 0 01-68 0z" fill="'+c[2]+'"/><path d="M42 68l10 14 10-14" fill="#fff"/></svg>'}
+
+/* greeting */
+var hr=now.getHours(),h0=hrs(now),open=h0&&hr>=h0[0]&&hr<h0[1];
+$('#gr').textContent=(hr<12?'Günaydın':hr<18?'İyi günler':'İyi akşamlar')+', hoş geldiniz';
+$('#dm').textContent=MO[now.getMonth()].slice(0,3);$('#dd').textContent=now.getDate();$('#dw').textContent=DY[now.getDay()];
+(function(){var p=$('#st'),t=$('span',p);if(open){t.textContent='Şu an açığız, '+h0[1]+':00\'a kadar'}else{var k=new Date(today);if(h0&&hr<h0[0]){}else k.setDate(k.getDate()+1);if(!hrs(k))k.setDate(k.getDate()+1);t.textContent='Şu an kapalıyız. '+(+k==+today?'Bugün':DY[k.getDay()])+' 09:00\'da açılıyoruz';p.className='pill c'}})();
+
+/* routing */
+var R=['ana','tedaviler','randevu','ekip'],cur=-1,panels=$$('.panel'),links=$$('nav a'),ind=$('#ind');
+function place(){var a=links[cur<0?0:cur];ind.style.width=a.offsetWidth+'px';ind.style.height=a.offsetHeight+'px';ind.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
+function show(i){if(i===cur)return;var dir=i>cur?1:-1,first=cur<0;cur=i;
+$('#main').style.setProperty('--dx',(dir*26)+'px');
+panels.forEach(function(p,k){p.classList.toggle('on',k===i)});
+links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+place();if(first)requestAnimationFrame(function(){ind.classList.add('mv')});
+document.title='Körfez Diş Kliniği | '+panels[i].dataset.t;
+if(!first){window.scrollTo(0,0);var h=$('h1',panels[i]);if(h)h.focus({preventScroll:true})}}
+function route(){var i=R.indexOf(location.hash.replace(/^#\/?/,''));show(i<0?0:i)}
+function go(n){if(location.hash==='#/'+n)route();else location.hash='#/'+n}
+addEventListener('hashchange',route);addEventListener('resize',place);
+
+/* quiz */
+var Q=[{q:'Sizi en çok ne düşündürüyor?',o:[['Ağrı ya da hassasiyet',{4:3,0:1}],['Dişlerimin rengi',{1:3,5:1}],['Dişlerim düzgün durmuyor',{2:3,5:1}],['Eksik ya da kırık dişim var',{3:3,5:1}],['Sadece kontrol olmak istiyorum',{0:3}]]},
+{q:'Son diş hekimi ziyaretiniz ne zaman?',o:[['Son 6 ay içinde',{1:1,2:1,5:1}],['6 ay ile 2 yıl arası',{0:1}],['2 yıldan uzun ya da hatırlamıyorum',{0:2,4:1}]]},
+{q:'Sizin için en önemlisi hangisi?',o:[['Hızlı ve görünür sonuç',{1:2,5:2}],['Kalıcı bir çözüm',{3:2,4:1,2:1}],['Rahat ve ağrısız bir süreç',{0:1,4:1,2:1}]]}];
+var qs={i:0,s:[0,0,0,0,0,0]},qz=$('#qz');
+function qr(){var h='',i=qs.i;
+if(i<3){var q=Q[i];h='<span class="eyebrow">Tedavi bulucu</span><h2 tabindex="-1" id="qh">'+q.q+'</h2><p class="sub">Soru '+(i+1)+' / 3. Doğru ya da yanlış cevap yok.</p><div class="pr" aria-hidden="true">'+[0,1,2].map(function(k){return'<i class="'+(k<=i?'pf':'')+'"></i>'}).join('')+'</div>';
+q.o.forEach(function(o,k){h+='<button class="opt" type="button" data-k="'+k+'"><b>'+'ABCDE'[k]+'</b>'+o[0]+'</button>'});
+if(i)h+='<button class="lnk" type="button" id="qb">Geri</button>'}
+else{var b=0;qs.s.forEach(function(v,k){if(v>qs.s[b])b=k});qs.b=b;
+h='<div class="res"><span class="eyebrow">Size önerimiz</span>'+scene(b)+'<h3 tabindex="-1" id="qh">'+T[b].n+'</h3><p>'+T[b].w+'</p><div class="row" style="margin:0"><button class="btn t" type="button" id="qa">Randevu Al</button><button class="btn o" type="button" id="qd">Detayları Gör</button></div><button class="lnk" type="button" id="qr">Testi yeniden yap</button><p class="note">Bu bir ön yönlendirmedir, muayene ve tanı yerine geçmez.</p></div>'}
+qz.innerHTML=h;qz.firstChild.classList&&0;qz.classList.remove('fx');void qz.offsetWidth;qz.classList.add('fx')}
+qz.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+if(t.dataset.k!=null){var o=Q[qs.i].o[+t.dataset.k][1];for(var k in o)qs.s[k]+=o[k];qs.a=(qs.a||[]);qs.a[qs.i]=o;qs.i++;qr();$('#qh').focus({preventScroll:true})}
+else if(t.id=='qb'){qs.i--;var o=qs.a[qs.i];for(var k in o)qs.s[k]-=o[k];qr();$('#qh').focus({preventScroll:true})}
+else if(t.id=='qr'){qs={i:0,s:[0,0,0,0,0,0]};qr();$('#qh').focus({preventScroll:true})}
+else if(t.id=='qa'){tn.value=qs.b;go('randevu')}
+else if(t.id=='qd'){openT(qs.b);go('tedaviler');setTimeout(function(){var a=$$('.acc')[qs.b];if(a)a.scrollIntoView({block:'start'})},60)}});
+
+/* accordion */
+var accEl=$('#acc'),ah='';
+T.forEach(function(t,i){ah+='<div class="acc" id="a'+i+'"><button type="button" aria-expanded="false" aria-controls="ab'+i+'" id="ah'+i+'"><span class="th">'+scene(i).replace(' role="img"',' aria-hidden="true"').replace(/ aria-label="[^"]*"/,'')+'</span><span class="tx"><h3>'+t.n+'</h3><small>'+t.m[0]+' &middot; '+t.m[1]+'</small></span><svg class="ic ch"><use href="#i-dn"/></svg></button><div class="ab" id="ab'+i+'" role="region" aria-labelledby="ah'+i+'">'+scene(i)+'<p>'+t.d+'</p><div class="chips">'+t.m.map(function(m){return'<span>'+m+'</span>'}).join('')+'</div><div class="row" style="margin:0"><button class="btn t" type="button" data-b="'+i+'">Bu tedavi için randevu</button></div></div></div>'});
+accEl.innerHTML=ah;
+function openT(i){$$('.acc').forEach(function(a,k){var o=k===i&&!a.classList.contains('open');a.classList.toggle('open',o);$('button',a).setAttribute('aria-expanded',o)})}
+accEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.b!=null){tn.value=b.dataset.b;go('randevu')}else openT(+b.id.slice(2))});
+
+/* before-after */
+function mouth(a){var s='<svg class="'+(a?'a':'b')+'" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#dff0ea"/><path d="M40 70c40-40 280-40 320 0 0 70-60 110-160 110S40 140 40 70z" fill="#e9a29f"/><path d="M62 78c40-26 236-26 276 0-4 54-52 86-138 86S66 132 62 78z" fill="#22384e"/><ellipse cx="200" cy="150" rx="70" ry="20" fill="#d77f86"/>';
+for(var i=0;i<8;i++){var d=i-3.5;s+=U('x="'+(70+i*32.5)+'" y="'+(70+d*d*1.5)+'" width="34" height="48"')}
+if(!a)s+='<ellipse cx="108" cy="100" rx="7" ry="5" fill="#a77f3c" opacity=".4"/><ellipse cx="237" cy="96" rx="8" ry="6" fill="#a77f3c" opacity=".4"/><ellipse cx="170" cy="104" rx="5" ry="4" fill="#a77f3c" opacity=".35"/><ellipse cx="294" cy="106" rx="6" ry="5" fill="#a77f3c" opacity=".4"/>';
+return s+'</svg>'}
+var ba=$('#ba');ba.insertAdjacentHTML('afterbegin',mouth(0)+mouth(1));
+$('#rng').addEventListener('input',function(){ba.style.setProperty('--p',this.value+'%')});
+
+/* calendar & booking */
+var vy=today.getFullYear(),vm=today.getMonth(),bk={d:null,s:null},cal=$('#cal');
+var BASE=['09:00','09:30','10:00','10:30','11:00','11:30','13:00','14:00','14:30','15:00','16:00','17:00','18:00'];
+function slotsFor(d){var l=[];BASE.forEach(function(t,i){if(d.getDay()==6&&t>='14:00')return;var bo=(d.getDate()*7+d.getMonth()*3+i*5)%4==0,p=+d==+today&&(+t.slice(0,2)*60+ +t.slice(3))<=now.getHours()*60+now.getMinutes()+30;l.push({t:t,off:bo||p})});return l}
+function dis(d){return d<today||d.getDay()==0||slotsFor(d).every(function(s){return s.off})}
+function rc(f){var first=new Date(vy,vm,1),off=(first.getDay()+6)%7,n=new Date(vy,vm+1,0).getDate(),h='';
+['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].forEach(function(w){h+='<b>'+w+'</b>'});
+for(var i=0;i<off;i++)h+='<i></i>';
+for(var d=1;d<=n;d++){var dt=new Date(vy,vm,d);h+='<button type="button" class="d'+(+dt==+today?' today':'')+'" data-d="'+d+'" aria-pressed="'+!!(bk.d&&+bk.d==+dt)+'"'+(dis(dt)?' disabled':'')+' aria-label="'+fd(dt)+'">'+d+'</button>'}
+cal.innerHTML=h;$('#mt').textContent=MO[vm]+' '+vy;
+var diff=(vy-today.getFullYear())*12+vm-today.getMonth();$('#pv').disabled=diff<=0;$('#nt').disabled=diff>=2;
+if(f){var b=$('[data-d="'+f+'"]',cal);if(b)b.focus()}}
+function rs(){var sl=$('#sl');if(!bk.d){$('#sh').textContent='Önce bir gün seçin';sl.innerHTML='';return}
+$('#sh').textContent=fd(bk.d)+' için saatler';
+sl.innerHTML=slotsFor(bk.d).map(function(s){return'<button type="button" class="slot" aria-pressed="'+(bk.s==s.t)+'"'+(s.off?' disabled aria-label="'+s.t+' dolu"':'')+' data-t="'+s.t+'">'+s.t+'</button>'}).join('')}
+cal.addEventListener('click',function(e){var b=e.target.closest('.d');if(!b)return;bk.d=new Date(vy,vm,+b.dataset.d);bk.s=null;rc(b.dataset.d);rs()});
+$('#sl').addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b)return;bk.s=b.dataset.t;rs();var n=$('[data-t="'+bk.s+'"]',$('#sl'));if(n)n.focus();$('#er').textContent=''});
+$('#pv').onclick=function(){vm--;if(vm<0){vm=11;vy--}rc()};
+$('#nt').onclick=function(){vm++;if(vm>11){vm=0;vy++}rc()};
+var tn=$('#tn'),dn=$('#dn');
+tn.innerHTML=T.map(function(t,i){return'<option value="'+i+'">'+t.n+'</option>'}).join('')+'<option value="x">Emin değilim</option>';
+dn.innerHTML='<option value="x">Fark etmez</option>'+DR.slice(0,3).map(function(d,i){return'<option value="'+i+'">'+d.n+'</option>'}).join('');
+/* next free day */
+var nd=new Date(today);while(dis(nd))nd.setDate(nd.getDate()+1);
+$('#nx').textContent=fd(nd);
+$('#nxb').onclick=function(){vy=nd.getFullYear();vm=nd.getMonth();bk.d=nd;bk.s=null;rc();rs();go('randevu')};
+$('#fm').addEventListener('submit',function(e){e.preventDefault();var er=$('#er'),n=$('#nm').value.trim(),p=$('#ph').value.replace(/\D/g,'');
+if(!bk.d){er.textContent='Lütfen bir gün seçin.';return}
+if(!bk.s){er.textContent='Lütfen bir saat seçin.';return}
+if(n.length<2){er.textContent='Lütfen adınızı yazın.';$('#nm').focus();return}
+if(p.length<10||p.length>11){er.textContent='Telefon numarası 10 ya da 11 haneli olmalı.';$('#ph').focus();return}
+er.textContent='';var ti=tn.value,di=dn.value,ref='KD-'+(10000+Math.floor(Math.random()*89999));
+var d=$('#dn2');d.innerHTML='<div class="ok"><svg class="ic"><use href="#i-ck"/></svg></div><span class="eyebrow">Randevu talebiniz alındı</span><h2 tabindex="-1" id="dh" style="font-size:1.6rem">Teşekkürler, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'.</h2><div class="sum"><div><span>Tarih</span><b>'+fd(bk.d)+'</b></div><div><span>Saat</span><b>'+bk.s+'</b></div><div><span>Tedavi</span><b>'+(ti=='x'?'Emin değilim':T[ti].n)+'</b></div><div><span>Hekim</span><b>'+(di=='x'?'Fark etmez':DR[di].n)+'</b></div><div><span>Takip no</span><b>'+ref+'</b></div></div><p class="note">Bu bir konsept demodur. Hiçbir veri gönderilmez ya da kaydedilmez.</p><div class="row"><button class="btn" type="button" id="hm">Ana Sayfa</button><button class="btn o" type="button" id="nw">Yeni randevu</button></div>';
+$('#bk').classList.add('fin');$$('#bk>.card:not(.done)').forEach(function(c){c.style.display='none'});d.classList.add('on');window.scrollTo(0,0);$('#dh').focus({preventScroll:true})});
+$('#dn2').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.id=='hm')go('ana');else if(b.id=='nw'){bk={d:null,s:null};$('#fm').reset();$('#dn2').classList.remove('on');$$('#bk>.card:not(.done)').forEach(function(c){c.style.display=''});rc();rs()}});
+
+/* team */
+$('#tm').innerHTML=DR.map(function(d,i){return'<article class="card doc">'+av(d.c)+'<h3>'+d.n+'</h3><div class="r">'+d.r+'</div><p>'+d.b+'</p><div class="chips"><span>'+d.dy+'</span></div><div class="row">'+(i<3?'<button class="btn o" type="button" data-doc="'+i+'">Bu hekimden randevu</button>':'<a class="btn o" href="tel:+902320000000">Ara</a>')+'</div></article>'}).join('');
+$('#tm').addEventListener('click',function(e){var b=e.target.closest('[data-doc]');if(b){dn.value=b.dataset.doc;go('randevu')}});
+
+rc();rs();qr();route();
+})();
+</script>
+</body>
+</html>

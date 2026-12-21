@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mavi Liman | Gün batarken sofradayız, Alaçatı</title>
+<meta name="description" content="Mavi Liman, Alaçatı'da güneşin battığı sofra. Konsept tasarım.">
+<meta name="theme-color" content="#6fb8bb">
+<style>
+:root{--teal:#0a3a3e;--sand:#f4e8d2;--sand2:#e6d3ae;--coral:#e4603f;--ink:#0b2f33;--night:#0a2430;
+--serif:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:17px/1.6 var(--sans);color:var(--ink);background:#cfe5d6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--coral);color:#fff;font:600 17px var(--sans);text-decoration:none;border:2px solid var(--coral);transition:transform .25s var(--e)}
+.btn:active{transform:scale(.96)}.btn.gh{background:transparent;color:inherit;border-color:currentColor}
+/* sky: the ONE element that carries --p */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;--p:.06;background:linear-gradient(#6fb8bb,#cfe5d6 55%,#f4e6c6);contain:strict}
+.sky>i{position:absolute;inset:0;will-change:opacity}
+.l1{background:linear-gradient(#78b6b4,#f1d59d 60%,#f6c27a);opacity:clamp(0,calc((var(--p) - .12) * 5),1)}
+.l2{background:linear-gradient(#17505a,#c9563d 62%,#f59a5e);opacity:clamp(0,calc((var(--p) - .42) * 5),1)}
+.l3{background:radial-gradient(1.6px 1.6px at 22px 30px,#fff,transparent),radial-gradient(1.2px 1.2px at 90px 80px,#f4e8d2,transparent),radial-gradient(1.6px 1.6px at 140px 20px,#fff,transparent),radial-gradient(1.2px 1.2px at 60px 140px,#f4e8d2,transparent),linear-gradient(#05202b,#0a3a3e);background-size:170px 170px,170px 170px,170px 170px,170px 170px,100% 100%;opacity:clamp(0,calc((var(--p) - .7) * 6),1)}
+.sun{--s:min(46vw,190px);position:absolute;left:50%;top:0;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;background:#ffd479;transform:translate3d(0,calc(9vh + var(--p) * 78vh),0) scale(calc(1 + var(--p) * .25));will-change:transform}
+.sun:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(#f7a64f,#e4603f);opacity:clamp(0,calc((var(--p) - .3) * 3),1)}
+.sea{position:absolute;left:0;right:0;bottom:0;height:28vh;background:linear-gradient(#0f5258,#082e33);transform:translate3d(0,calc((1 - clamp(0,(var(--p) - .25) * 4,1)) * (100% + 30px)),0);will-change:transform}
+.sea svg{position:absolute;left:0;top:-23px;width:100%;height:24px;color:#0f5258}
+.sea:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 16px,rgba(244,232,210,.07) 16px 18px)}
+/* layout */
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.ch{min-height:100svh;position:relative}
+.ch2,.ch3,.ch4{padding:11vh 0 120px;display:flex;align-items:center}
+.stamp{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.stamp span{background:var(--coral);color:#fff;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.stamp time{font:italic 22px var(--serif);opacity:.85}
+/* hero */
+.ch1 .wrap{min-height:100svh;display:flex;flex-direction:column;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:116px}
+.brand{display:flex;align-items:center;gap:10px;font:24px var(--serif);min-height:44px}
+.hero{margin-top:auto}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:#8a3a22}
+.eyebrow:before{content:"";width:30px;height:2px;background:currentColor}
+.ch1 h1{font-size:clamp(46px,13vw,124px);margin:16px 0 18px}
+.ch1 h1 em{color:#b8452a}
+.lead{max-width:30em;font-size:18px;margin-bottom:22px}
+.hint{display:flex;align-items:center;gap:12px;font-weight:600;min-height:44px}
+.hint svg{width:22px;height:22px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.cta,.prog{display:none}
+/* reveal: masked lines + settling panes */
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.js .ln>span{display:block;transform:translateY(110%);transition:transform .9s var(--e) calc(var(--d,0) * 110ms)}
+.js .mk.in .ln>span{transform:none}
+.js .pane{opacity:0;transform:translateY(46px) rotate(-.8deg);transform-origin:0 100%;transition:opacity .7s,transform 1s var(--e)}
+.js .pane.in{opacity:1;transform:none}
+.js .fade{opacity:0;transform:translateX(-16px);transition:opacity .7s calc(var(--d,0) * 100ms),transform .8s var(--e) calc(var(--d,0) * 100ms)}
+.js .in .fade,.js .fade.in{opacity:1;transform:none}
+.pane{width:min(100%,980px);padding:clamp(22px,4vw,52px);border-radius:26px 26px 26px 4px;position:relative}
+.pane h2{font-size:clamp(36px,7vw,64px);margin-bottom:12px}
+.sub{max-width:34em;opacity:.85;margin-bottom:26px}
+.slate{background:rgba(10,58,62,.97);color:var(--sand)}
+.paper{background:rgba(244,232,210,.97)}
+.night{background:rgba(7,28,38,.96);color:var(--sand);width:min(100%,1040px)}
+.slate .stamp time,.night .stamp time{color:#f6c27a}
+/* menu board */
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(244,232,210,.25);margin-bottom:8px}
+.tabs button{background:none;border:0;min-height:52px;font:20px var(--serif);opacity:.6;transition:opacity .25s}
+.tabs button[aria-selected=true]{opacity:1}
+.ink{position:absolute;left:0;bottom:-1px;width:33.333%;height:3px;background:var(--coral);transition:transform .45s var(--e)}
+.list{list-style:none;padding:0;min-height:330px;transition:opacity .18s,transform .18s}
+.list.out{opacity:0;transform:translateY(8px)}.list.inn{opacity:0;transform:translateY(-8px);transition:none}
+.list li{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(244,232,210,.2)}
+.list li:last-child{border:0}
+.nm{font:23px var(--serif)}.dl{border-bottom:2px dotted rgba(244,232,210,.35);transform:translateY(-4px)}
+.list b{font:600 20px var(--serif);color:#ff9a78;white-space:nowrap}.list p{grid-column:1/-1;font-size:16px;opacity:.78}
+.fn{font-size:15px;opacity:.6;margin-top:10px}
+/* story */
+.two{display:grid;gap:30px}
+.paper p+p{margin-top:14px}
+.quote{font:italic clamp(24px,3.6vw,32px)/1.25 var(--serif);border-left:3px solid var(--coral);padding-left:18px;margin-top:22px;color:#8a3a22}
+.ticket{border:2px dashed #b99a66;border-radius:18px;padding:20px}
+.ticket h3{font-size:26px;margin-bottom:8px}
+.hours{list-style:none;padding:0;margin-bottom:16px}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dotted #b99a66}
+.hours li span:last-child{font-weight:600;text-align:right}
+address{font-style:normal}
+.ticket .btn{margin-top:14px;color:var(--teal)}
+.note{font-size:15px;opacity:.7;margin-top:12px}
+/* reservation */
+.step{margin-top:22px}.step>h3{font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#f6c27a;margin-bottom:10px}
+.stp{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(244,232,210,.4);border-radius:999px;padding:4px}
+.stp button{width:48px;height:48px;border-radius:50%;border:0;background:var(--sand);color:var(--teal);font:600 26px/1 var(--sans)}
+.stp button:disabled{opacity:.35}
+.stp output{min-width:104px;text-align:center;font:24px var(--serif)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:48px;min-width:80px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(244,232,210,.45);background:none;font:600 17px var(--sans);transition:background .25s,color .25s}
+.chips button[aria-checked=true]{background:var(--sand);color:var(--teal);border-color:var(--sand)}
+.mapw{max-width:500px;margin-top:4px}
+#map{width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.tb{outline:none}.tb .tt{fill:#f4e8d2;stroke:#f4e8d2;stroke-width:2;transition:fill .25s}.tb .sc{fill:#f4e8d2}
+.tb text{fill:#0a3a3e;font:600 16px var(--sans);text-anchor:middle;pointer-events:none}
+.tb.fr{cursor:pointer}.tb.fr:focus-visible .tt{stroke:var(--coral);stroke-width:5}
+.tb.tk .tt{fill:#27505a;stroke:#27505a}.tb.tk .sc{fill:#27505a}.tb.tk text{fill:#8fb0b0}
+.tb.sm .tt{fill:none;stroke-dasharray:5 4;stroke:#9bbcbc}.tb.sm .sc{fill:#9bbcbc;opacity:.5}.tb.sm text{fill:#9bbcbc}
+.tb.sel .tt{fill:var(--coral);stroke:var(--coral)}.tb.sel .sc{fill:var(--coral)}.tb.sel text{fill:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;opacity:.85;margin:8px 0}
+.lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:var(--sand)}
+.lg .a:before{background:#27505a}.lg .b:before{background:none;border:2px dashed #9bbcbc}.lg .c:before{background:var(--coral)}
+#hint{font-size:16px;min-height:1.6em}
+.cf{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--sand);color:var(--ink);border-radius:18px;border-left:6px solid var(--coral);padding:18px 20px;margin-top:14px;animation:pop .5s var(--e)}
+.cf svg{width:34px;height:34px;color:var(--coral);flex:none}.cf div{flex:1;min-width:200px}.cf h3{font-size:26px}
+.cf .btn{color:var(--teal)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+/* chrome */
+.rail{display:none}
+.pill{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:999px;background:rgba(7,28,34,.95);color:var(--sand);transition:transform .45s var(--e),visibility 0s}
+.pill.off{transform:translateY(170%);visibility:hidden;transition:transform .45s var(--e),visibility 0s .45s}
+.pill .t{flex:1;min-width:0;line-height:1.15}.pill b{font:400 24px var(--serif);display:block}.pill small{font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+footer{background:#06202b;color:var(--sand);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+@media(min-width:700px){.two{grid-template-columns:1.15fr .85fr;gap:44px}.cta{display:inline-flex}}
+@media(min-width:900px){
+.sun{--s:min(40vh,380px);left:70%}
+.wrap{padding-right:96px}
+.rail{display:flex;flex-direction:column;position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:20;background:rgba(7,28,34,.85);border-radius:999px;padding:6px}
+.rail button{position:relative;width:44px;height:44px;background:none;border:0;display:grid;place-items:center}
+.rail i{width:10px;height:10px;border-radius:50%;background:var(--sand);opacity:.6;transition:transform .35s var(--e),opacity .3s,background .3s}
+.rail button[aria-current=true] i{transform:scale(1.5);background:var(--coral);opacity:1}
+.rail span{position:absolute;right:calc(100% + 10px);top:50%;margin-top:-16px;line-height:32px;padding:0 14px;border-radius:999px;background:rgba(7,28,34,.92);color:var(--sand);font-size:15px;white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.rail button[aria-current=true] span,.rail button:focus-visible span{opacity:1;transform:none}
+.pill{left:auto;right:84px;bottom:24px}
+.ch1 .wrap{padding-bottom:56px}
+.hero{max-width:720px}
+.prog{display:flex;gap:10px;list-style:none;padding:0;margin-top:34px;max-width:720px}
+.prog a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 14px;border-top:2px solid var(--ink);text-decoration:none;font-weight:600;line-height:1.25}
+.prog small{font:italic 16px var(--serif);opacity:.7}
+.prog li{flex:1}
+.ch3 .pane{margin-left:auto}
+.ch4{padding-bottom:140px}
+.rez{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.rez .m{grid-row:1/4;grid-column:2}
+}
+@media(max-width:380px){.pill{padding-left:14px}.ch1 h1{font-size:44px}.stp output{min-width:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .ln>span,.js .pane,.js .fade{transform:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><div class="sun"></div>
+<div class="sea"><svg viewBox="0 0 320 24" preserveAspectRatio="none"><path fill="currentColor" d="M0 24V12q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V24z"/></svg></div></div>
+
+<main>
+<section class="ch ch1" id="ogle" data-n="Öğle"><div class="wrap">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="8" fill="#e4603f"/><path d="M0 19q4-3 8 0t8 0 8 0 8 0v13H0z" fill="#0a3a3e"/></svg>Mavi Liman</div>
+<div class="hero mk">
+<div class="eyebrow">Öğle &middot; Alaçatı, İzmir</div>
+<h1><span class="ln"><span style="--d:0">Gün batarken</span></span><span class="ln"><span style="--d:1"><em>sofradayız.</em></span></span></h1>
+<p class="lead fade" style="--d:3">Mavi Liman'da gün, masanızla birlikte yol alır. Aşağı kaydırın ve güneşi öğleden geceye kendi elinizle indirin.</p>
+<div class="fade" style="--d:4"><a class="btn cta" href="#rezerv">Rezervasyon</a>
+<a class="hint" href="#ikindi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Kaydırın, gün batsın</a></div>
+<ol class="prog"><li><a href="#ogle">Öğle<small>12:00</small></a></li><li><a href="#ikindi">İkindi<small>15:30</small></a></li><li><a href="#gunbatimi">Gün batımı<small>19:40</small></a></li><li><a href="#rezerv">Gece<small>22:00</small></a></li></ol>
+</div></div></section>
+
+<section class="ch ch2" id="ikindi" data-n="İkindi"><div class="wrap">
+<div class="pane slate mk">
+<div class="stamp"><span>İkindi</span><time>16:30</time></div>
+<h2><span class="ln"><span>Bugünün tahtası</span></span></h2>
+<p class="sub">Sabah teknenin getirdiğine göre yazılır, akşama kadar silinir.</p>
+<div class="tabs" role="tablist" aria-label="Menü bölümleri"><button role="tab" id="t0" aria-selected="true">Meze</button><button role="tab" id="t1" aria-selected="false">Balık</button><button role="tab" id="t2" aria-selected="false">Tatlı</button><i class="ink"></i></div>
+<ul class="list" role="tabpanel" aria-labelledby="t0" id="list"></ul>
+<p class="fn">Fiyatlar porsiyon başınadır. Menü ve fiyatlar kurgusaldır.</p>
+</div></div></section>
+
+<section class="ch ch3" id="gunbatimi" data-n="Gün batımı"><div class="wrap">
+<div class="pane paper mk">
+<div class="stamp"><span>Gün batımı</span><time>19:40</time></div>
+<h2><span class="ln"><span>Limanın en</span></span><span class="ln"><span style="--d:1">eski masası</span></span></h2>
+<div class="two">
+<div><p>Mavi Liman, taş evlerin arasındaki küçük bir iskelede, bir balıkçı ailesinin üç masalık lokantası olarak başladı. Bugün de aynı kuralla çalışıyoruz: ne gelirse onu pişirmek.</p>
+<p>Balığı sabah müzayededen, otları komşu bahçelerden, zeytinyağını Karaburun'daki üreticiden alıyoruz. Mutfak sade kalır, tabak bol olur, akşam yavaş geçer.</p>
+<p class="quote">Güneş batarken kimse acele etmez.</p></div>
+<div class="ticket"><h3>Saatler</h3>
+<ul class="hours"><li><span>Pazartesi - Cuma</span><span>12:00 - 23:30</span></li><li><span>Cumartesi</span><span>11:30 - 01:00</span></li><li><span>Pazar</span><span>11:30 - 00:00</span></li></ul>
+<address>Liman Sokak No: 14<br>Alaçatı, Çeşme / İzmir 35930</address>
+<a class="btn gh" href="tel:+902320000000">0232 000 00 00</a>
+<p class="note">Bu adres ve numaralar kurgusaldır.</p></div>
+</div></div></div></section>
+
+<section class="ch ch4" id="rezerv" data-n="Gece"><div class="wrap">
+<div class="pane night mk">
+<div class="stamp"><span>Gece</span><time>22:00</time></div>
+<h2><span class="ln"><span>Masanızı seçin</span></span></h2>
+<div class="rez">
+<div>
+<div class="step"><h3>1 &middot; Kaç kişi</h3><div class="stp"><button id="mn" aria-label="Kişi sayısını azalt">&minus;</button><output id="gv" aria-live="polite">2 kişi</output><button id="pl" aria-label="Kişi sayısını artır">+</button></div></div>
+<div class="step"><h3>2 &middot; Saat</h3><div class="chips" id="chips" role="radiogroup" aria-label="Saat"></div></div>
+<p id="hint" role="status" aria-live="polite" class="step"></p>
+</div>
+<div class="m step"><h3>3 &middot; Masa</h3><div class="mapw"><svg id="map" viewBox="0 0 320 320" role="group" aria-label="Salon planı"></svg>
+<div class="lg"><span>Boş</span><span class="a">Dolu</span><span class="b">Küçük</span><span class="c">Seçili</span></div><div id="conf" role="status" aria-live="polite"></div></div></div>
+</div></div></div></section>
+</main>
+
+<nav class="rail" aria-label="Bölümler"></nav>
+<div class="pill" id="pill"><div class="t"><b id="clk">12:00</b><small id="chn">Öğle</small></div><a class="btn" href="#rezerv">Rezervasyon</a></div>
+<footer><div class="wrap"><div><b style="font:400 22px var(--serif)">Mavi Liman</b><br>Alaçatı, İzmir</div><div><a href="#ogle">Başa dön</a><br><small>Konsept tasarım</small></div></div></footer>
+
+<script>
+(function(){
+var d=document,$=function(s){return d.querySelector(s)},$$=function(s){return [].slice.call(d.querySelectorAll(s))};
+d.documentElement.classList.add('js');
+var sky=$('.sky'),chs=$$('.ch'),N=chs.length,rail=$('.rail'),pill=$('#pill'),clk=$('#clk'),chn=$('#chn'),tick=0,lp=-1,li=-1,lt='';
+chs.forEach(function(c,i){var b=d.createElement('button');b.setAttribute('aria-label',c.dataset.n);b.innerHTML='<i></i><span>'+c.dataset.n+'</span>';b.onclick=function(){c.scrollIntoView()};rail.appendChild(b)});
+var dots=$$('.rail button');
+function pad(n){return(n<10?'0':'')+n}
+function upd(){tick=0;var y=innerHeight*.35,i=0,pr=0;
+for(var k=0;k<N;k++){var r=chs[k].getBoundingClientRect();if(k==0||r.top<=y){i=k;pr=(y-r.top)/r.height}}
+pr=Math.max(0,Math.min(1,pr));var p=(i+pr)/N;
+if(Math.abs(p-lp)>.0004){lp=p;sky.style.setProperty('--p',p.toFixed(4))}
+var m=Math.round((720+p*690)/5)*5,t=pad(m/60|0)+':'+pad(m%60);if(t!==lt){lt=t;clk.textContent=t}
+if(i!==li){li=i;chn.textContent=chs[i].dataset.n;dots.forEach(function(b,k){if(k==i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});pill.classList.toggle('off',i==N-1)}}
+function req(){if(!tick){tick=1;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);upd();
+/* reveal */
+var mk=$$('.mk');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});mk.forEach(function(e){io.observe(e)})}else mk.forEach(function(e){e.classList.add('in')});
+/* menu board */
+var M=[[['Ot Meze Tabağı','Radika, deniz börülcesi, şevketi bostan, ezme peynir',380],['Midye Dolma','Baharatlı pilav, buharda pişmiş, dokuz parça',420],['Ahtapot Salatası','Közlenmiş ahtapot, limon, taze dereotu',560]],
+[['Levrek Tuzda','Kaya tuzu kabuğunda, limonlu zeytinyağı',890],['Çipura Izgara','Odun ateşinde, roka ve kapari',780],['Karides Güveç','Tereyağı, sarımsak, Alaçatı biberi',620],['Kalamar Tava','İnce çıtır, ev yapımı roka sosu',540]],
+[['Badem Kaymaklı Revani','Portakal kabuklu irmik, soğuk kaymak',260],['Zeytinyağlı İncir','Ege inciri, bal, kavrulmuş ceviz',240],['Sakızlı Muhallebi','Sakız mastikası, antep fıstığı',220]]];
+var list=$('#list'),tabs=$$('[role=tab]'),ink=$('.ink'),cur=-1;
+function rend(k){return M[k].map(function(x){return '<li><span class="nm">'+x[0]+'</span><span class="dl"></span><b>'+x[2]+' TL</b><p>'+x[1]+'</p></li>'}).join('')}
+function tab(k,first){if(k===cur)return;cur=k;tabs.forEach(function(t,i){t.setAttribute('aria-selected',i==k)});list.setAttribute('aria-labelledby','t'+k);ink.style.transform='translateX('+k*100+'%)';
+if(first){list.innerHTML=rend(k);return}
+list.classList.add('out');setTimeout(function(){list.innerHTML=rend(k);list.classList.remove('out');list.classList.add('inn');requestAnimationFrame(function(){requestAnimationFrame(function(){list.classList.remove('inn');req()})})},190)}
+tabs.forEach(function(t,i){t.onclick=function(){tab(i)};t.onkeydown=function(e){var n=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(n){var j=(i+n+3)%3;tab(j);tabs[j].focus()}}});
+tab(0,1);
+/* reservation */
+var cap=[2,2,4,4,4,6,2,4,6,2,4,2],times=['19:00','19:30','20:00','20:30','21:00','21:30'],rows=['deniz kenarı sırası','orta sıra','bahçe tarafı'],G=2,T=2,S=null,map=$('#map'),chips=$('#chips'),hint=$('#hint'),conf=$('#conf'),gv=$('#gv');
+chips.innerHTML=times.map(function(t,i){return '<button role="radio" aria-checked="'+(i==T)+'" data-i="'+i+'">'+t+'</button>'}).join('');
+function tk(i){return((i*5+T*3+1)%7)<2}
+function ok(i){return!tk(i)&&cap[i]>=G}
+function draw(){var h='<path fill="#0f5258" d="M0 0H320V34q-20 10-40 0t-40 0-40 0-40 0-40 0-40 0-40 0-40 0z"/><text x="160" y="24" fill="#f4e8d2" opacity=".85" text-anchor="middle" font-size="13" letter-spacing="4" font-family="system-ui,sans-serif">DENİZ</text>',n=0;
+for(var i=0;i<12;i++){var cx=40+80*(i%4),cy=104+84*((i/4)|0),c=cap[i],R=c==2?16:c==4?20:24,cl=S===i?'sel':tk(i)?'tk':ok(i)?'fr':'sm',f=cl=='fr'||cl=='sel';if(ok(i))n++;
+h+='<g class="tb '+cl+'" data-i="'+i+'"'+(f?' role="button" tabindex="0" aria-pressed="'+(S===i)+'"':' aria-disabled="true"')+' aria-label="Masa '+(i+1)+', '+c+' kişilik, '+(S===i?'seçili':tk(i)?'dolu':c<G?'çok küçük':'boş')+'"><rect x="'+(cx-40)+'" y="'+(cy-40)+'" width="80" height="80" fill="transparent"/>';
+for(var k=0;k<c;k++){var a=-Math.PI/2+(c==2?k*Math.PI+Math.PI/2:2*Math.PI*k/c);h+='<circle class="sc" cx="'+(cx+Math.cos(a)*(R+9)).toFixed(1)+'" cy="'+(cy+Math.sin(a)*(R+9)).toFixed(1)+'" r="5"/>'}
+h+='<circle class="tt" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/><text x="'+cx+'" y="'+(cy+6)+'">'+(i+1)+'</text></g>'}
+map.innerHTML=h;
+hint.textContent=G>6?'7 kişi ve üzeri için lütfen arayın: 0232 000 00 00':n?n+' masa uygun. Birine dokunun.':'Bu saat için uygun masa kalmadı. Başka bir saat deneyin.';
+conf.innerHTML=S===null?'':'<div class="cf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><div><h3>Masa '+(S+1)+' sizi bekliyor</h3><p>'+G+' kişi, '+times[T]+', '+rows[(S/4)|0]+'.</p><p class="fn">Konsept demo: gerçek rezervasyon oluşturulmaz.</p></div><button class="btn gh" id="chg">Değiştir</button></div>';
+var c=$('#chg');if(c)c.onclick=function(){S=null;draw()}}
+function fix(){if(S!==null&&!ok(S))S=null;draw()}
+function sel(i){if(!ok(i))return;S=S===i?null:i;draw();var g=map.querySelector('[data-i="'+i+'"]');if(g&&g.focus)g.focus({preventScroll:true});var cf=$('.cf');if(cf){var r=cf.getBoundingClientRect();if(r.bottom>innerHeight-80)scrollBy(0,r.bottom-innerHeight+96)}}
+map.addEventListener('click',function(e){var g=e.target.closest('.tb');if(g)sel(+g.dataset.i)});
+map.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){var g=e.target.closest('.tb');if(g){e.preventDefault();sel(+g.dataset.i)}}});
+$('#mn').onclick=function(){G=Math.max(1,G-1);gv.textContent=G+' kişi';fix()};
+$('#pl').onclick=function(){G=Math.min(8,G+1);gv.textContent=G+' kişi';fix()};
+chips.onclick=function(e){var b=e.target.closest('button');if(!b)return;T=+b.dataset.i;[].forEach.call(chips.children,function(x){x.setAttribute('aria-checked',x===b)});fix()};
+draw();
+})();
+</script>
+</body>
+</html>

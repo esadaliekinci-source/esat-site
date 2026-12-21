@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taş Konak — Çeşme'de taş otel, bir gezinti (konsept)</title>
+<meta name="description" content="Taş Konak: Çeşme'de sekiz odalı butik taş otel. Konsept tasarım, yatay galeri.">
+<style>
+:root{--s1:#bfd4d3;--s2:#f4eddc;--wall:#eadcc3;--w2:#cfbc99;--leaf:#66734f;--floor:#dccaa7;--bg:#f3ecdf;--sea:#8fb0ae;
+--fg:#272b1f;--mute:#625f4d;--acc:#a35d43;--accfg:#fff;--line:rgba(39,43,31,.2);
+--sx:150;--sy:200;--mx:270;--my:320;--su:1;--mo:0;--st:0;--lp:0;--sh:.12;--shx:0;--dm:0;
+--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+--top:calc(64px + env(safe-area-inset-top));--bot:calc(134px + env(safe-area-inset-bottom));--cap:184px;
+--pw:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+--sh2:calc(100dvh - var(--top) - var(--bot) - var(--cap) - 20px)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 var(--serif);-webkit-text-size-adjust:100%}
+svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lb{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-weight:400}
+h1,h2,h3,h4{font-weight:400;line-height:1.1}
+em{font-style:italic;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--fg);background:transparent;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:transform .25s}
+.btn:active{transform:scale(.96)}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn:disabled{opacity:.4;cursor:default}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;height:var(--top);padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:5}
+.hd>:first-child{justify-self:start}.hd>:last-child{justify-self:end}
+.wm{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:.05em;min-height:44px;white-space:nowrap}
+.wm svg{width:16px;height:21px}
+.mb{gap:10px;padding:0 14px}
+.mb i{display:block;width:16px;height:7px;border-top:1.5px solid;border-bottom:1.5px solid}
+.lg{display:none}@media(min-width:520px){.lg{display:inline;margin-right:.4em}}
+/* rail */
+.rail{position:fixed;top:var(--top);bottom:var(--bot);left:env(safe-area-inset-left);right:env(safe-area-inset-right);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-4px}
+.rail::-webkit-scrollbar{display:none}
+.rail:before,.rail:after{content:"";flex:none;width:calc(50vw - var(--pw)/2)}
+.rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.door{flex:none;width:var(--pw);height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.scn{position:relative;flex:none;width:min(calc(var(--sh2)*.72),calc(100vw - 48px));aspect-ratio:18/25;border-radius:999px 999px 4px 4px;
+background:repeating-linear-gradient(0deg,transparent 0 33px,rgba(70,55,30,.13) 33px 34px),repeating-linear-gradient(90deg,transparent 0 71px,rgba(70,55,30,.07) 71px 72px),linear-gradient(var(--wall),var(--w2));
+transform:scale(.92);opacity:.55;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.scn:after{content:"";position:absolute;inset:7px 7px 0;border:1px solid var(--acc);border-bottom:0;border-radius:999px 999px 0 0;opacity:.55;pointer-events:none}
+.in{position:absolute;inset:18px 18px 0;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(var(--s1),var(--s2))}
+.in svg{width:100%;height:100%}
+.cap{width:min(100% - 40px,420px);height:var(--cap);margin-top:14px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .7s .15s,transform .7s .15s}
+.on .scn{transform:none;opacity:1}.on .cap{opacity:1;transform:none}
+.cap h2{font-size:clamp(26px,7.2vw,32px);margin:4px 0 6px}
+.cap p{font-size:16px;color:var(--mute)}
+.tabs{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}
+.tabs button{flex:1;min-height:44px;background:transparent;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;padding:0 4px}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media(min-width:900px){
+:root{--bot:calc(94px + env(safe-area-inset-bottom));--sh2:calc(100dvh - var(--top) - var(--bot) - 44px);--pw:calc(var(--sh2)*.72 + 440px)}
+.door{flex-direction:row;align-items:flex-end;justify-content:center;gap:44px;padding:0 0 22px}
+.scn{width:calc(var(--sh2)*.72)}
+.cap{width:340px;height:auto;margin:0 0 6px;text-align:left}
+.cap h2{font-size:clamp(36px,3.6vw,50px)}
+.rail{cursor:grab}
+.vt{display:block}
+}
+.vt{display:none;position:fixed;right:14px;top:50%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);transform:translateY(-50%) rotate(180deg)}
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bot);padding:6px max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:grid;gap:2px;align-content:center;z-index:5}
+.nv{display:flex;align-items:center;gap:8px}
+.ar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.ar:disabled{opacity:.3}.ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.pgw{flex:1;min-width:0}.pgw .lb{display:block;font-size:11px;margin-bottom:6px;color:var(--mute)}
+.pg{height:2px;background:var(--line);position:relative;overflow:hidden}
+.pg i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.dy .hr{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.dy .hr b{font-weight:400;color:var(--acc)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f0c9a0,#9ec2cc 40%,#d49a78 68%,#26343a 86%,#121918)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f0c9a0,#9ec2cc 40%,#d49a78 68%,#26343a 86%,#121918)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+@media(min-width:900px){.bar{grid-template-columns:1fr 360px;gap:56px;align-items:center}}
+/* scene motion */
+.p{transform:translate(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*.4px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sw{animation:sw 6s ease-in-out infinite alternate}
+.bob{animation:bob 5s ease-in-out infinite alternate}
+.stm{animation:stm 4.5s ease-out infinite;opacity:0}
+.dr{animation:dr 11s ease-in-out infinite alternate}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@keyframes bob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(4px) rotate(1deg)}}
+@keyframes stm{0%{transform:translateY(0);opacity:0}35%{opacity:.7}100%{transform:translateY(-26px);opacity:0}}
+@keyframes dr{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@keyframes tw{from{opacity:.25}to{opacity:.8}}
+.door:not(.on) *{animation-play-state:paused}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .5s,visibility 0s .5s}
+.ov.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ovin{height:100%;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));overscroll-behavior:contain}
+.oh{display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto 22px}
+.oh h2{font-size:clamp(28px,5vw,44px)}
+.mn{max-width:760px;margin:0 auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.mn a{display:flex;align-items:baseline;gap:18px;min-height:56px;padding:6px 0;border-top:1px solid var(--line);text-decoration:none;font-size:clamp(30px,7vw,56px);line-height:1.15}
+.mn a span{font-size:12px;letter-spacing:.2em;color:var(--acc);width:26px;flex:none}
+.mn .btn{margin-top:26px}
+.mn p{margin-top:28px;font-size:16px;color:var(--mute)}
+.rg{max-width:1120px;margin:0 auto;display:grid;gap:30px}
+.rg h3{margin-bottom:10px}
+.cn{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}
+.cal{display:grid;gap:22px}
+.mo h4{font-size:22px;margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(7,1fr)}
+.g.w span{font-size:12px;letter-spacing:.1em;text-align:center;color:var(--mute);padding:6px 0}
+.d{height:44px;border:0;background:transparent;font-size:16px;cursor:pointer;padding:0;border-radius:4px}
+.d:disabled{opacity:.28;cursor:default}
+.d.r{background:rgba(163,93,67,.2);background:color-mix(in srgb,var(--acc) 24%,transparent);border-radius:0}
+.d.s,.d.e{background:var(--acc);color:var(--accfg)}
+.d.s{border-radius:22px 0 0 22px}.d.e{border-radius:0 22px 22px 0}.d.s.e{border-radius:22px}
+.stp{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line)}
+.stp small{font-size:15px;color:var(--mute);display:block;line-height:1.2}
+.stp div:last-child{display:flex;align-items:center;gap:6px}
+.stp output{min-width:30px;text-align:center;font-size:20px}
+.rc{display:block;margin-top:10px;position:relative}
+.rc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rc .bx{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:10px 16px;border:1px solid var(--line);border-radius:14px 14px 4px 4px}
+.rc input:checked+.bx{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.rc input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}
+.rc input:disabled+.bx{opacity:.4}
+.rc b{font-weight:400;font-size:20px;display:block;line-height:1.2}.rc small{font-size:15px;color:var(--mute)}
+.rc .pr{text-align:right;white-space:nowrap;font-size:17px}
+dl.sm{margin-top:6px;font-size:16px}
+dl.sm div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+dl.sm dt{color:var(--mute)}dl.sm dd{margin:0;text-align:right}
+.tb{position:sticky;bottom:0;grid-column:1/-1;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.tot{font-size:28px;line-height:1.1}
+.cf{max-width:560px;margin:4vh auto 40px;border:1px solid var(--acc);border-radius:200px 200px 10px 10px;padding:clamp(54px,12vw,96px) clamp(20px,6vw,48px) 32px;text-align:center}
+.cf h2{font-size:clamp(26px,6vw,36px);margin:10px 0 14px}.cf p{color:var(--mute);font-size:16px}
+.cf dl{text-align:left;margin:22px 0}.cf .ref{letter-spacing:.2em;font-size:13px;text-transform:uppercase;color:var(--acc)}
+.cf .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+@media(min-width:760px){.cal{grid-template-columns:1fr 1fr;gap:34px}}
+@media(min-width:1000px){.rg{grid-template-columns:1.45fr 1fr;gap:56px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.scn{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
+<g id="sky"><rect x="-20" width="340" height="440" fill="url(#sg)"/>
+<g fill="#f3ead6" style="opacity:var(--st)"><circle cx="30" cy="40" r="1.3"/><circle cx="80" cy="90" r="1"/><circle cx="120" cy="30" r="1.4"/><circle cx="190" cy="60" r="1"/><circle cx="240" cy="28" r="1.3"/><circle cx="272" cy="100" r="1"/><circle cx="60" cy="150" r="1"/><circle cx="212" cy="130" r="1.2"/><circle cx="150" cy="100" r="1"/><circle cx="14" cy="110" r="1"/></g>
+<g style="transform:translate(calc(var(--sx)*1px),calc(var(--sy)*1px));opacity:var(--su)"><circle r="42" fill="#f4cfa3" opacity=".3"/><circle r="22" fill="#e8a27e"/></g>
+<circle r="13" fill="#efe6d3" style="transform:translate(calc(var(--mx)*1px),calc(var(--my)*1px));opacity:var(--mo)"/></g>
+<clipPath id="cw"><path d="M80 270V120a70 70 0 0 1 140 0v150z"/></clipPath>
+</defs></svg>
+
+<div id="app">
+<header class="hd">
+<button class="btn mb" id="mbtn" aria-haspopup="dialog"><i></i>Menü</button>
+<div class="wm" aria-label="Taş Konak"><svg viewBox="0 0 16 21" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 21V8a7 7 0 0 1 14 0v13"/><path d="M5 21V9a3 3 0 0 1 6 0v12" stroke="#a35d43"/></svg>Taş Konak</div>
+<button class="btn fill" id="rbtn" aria-haspopup="dialog"><span class="lg">Konağı</span>Ayırt</button>
+</header>
+
+<main class="rail" id="rail" tabindex="0" role="region" aria-label="Konağın mekânları, yatay galeri. Sağa ve sola kaydırın.">
+
+<section class="door on" aria-label="Avlu"><div class="scn"><div class="in"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zeytin ağaçlı taş avlu">
+<g class="p" style="--d:2"><use href="#sky"/></g>
+<g class="p" style="--d:3"><path d="M-20 205q50-34 110-14t120-6q50 6 110 16v70H-20z" style="fill:var(--w2)" opacity=".55"/><g style="fill:var(--leaf)" opacity=".75"><path d="M232 210c-9-30-9-62 0-86 9 24 9 56 0 86zM262 214c-7-24-7-50 0-68 7 18 7 44 0 68z"/></g></g>
+<g class="p" style="--d:7"><path d="M-20 196h340v260H-20z" style="fill:var(--wall)"/><path d="M-20 190h340v10H-20z" style="fill:var(--w2)"/>
+<path d="M26 336v-62a30 30 0 0 1 60 0v62zM120 336v-62a30 30 0 0 1 60 0v62zM214 336v-62a30 30 0 0 1 60 0v62z" style="fill:var(--w2)"/></g>
+<path d="M-20 334h340v110H-20z" style="fill:var(--floor)"/><path d="M-20 356h340M-20 388h340M-20 428h340M60 334l-34 110M150 334v110M240 334l34 110" stroke="#5a4628" stroke-opacity=".14" fill="none"/>
+<g style="transform:translateX(calc(var(--shx)*1px));opacity:var(--sh)"><ellipse cx="150" cy="396" rx="86" ry="12" fill="#1c1a10"/></g>
+<g class="p" style="--d:12"><path d="M146 396c2-40 0-62-8-92 8 10 14 12 22 0-4 32-4 58 4 92z" fill="#4e4132"/>
+<g class="sw" style="transform-origin:150px 396px;fill:var(--leaf)"><ellipse cx="120" cy="272" rx="46" ry="20" transform="rotate(-14 120 272)"/><ellipse cx="172" cy="252" rx="54" ry="22"/><ellipse cx="206" cy="284" rx="40" ry="17" transform="rotate(16 206 284)"/><ellipse cx="150" cy="230" rx="36" ry="16"/></g></g>
+<g class="p" style="--d:20"><path d="M24 446l6-52h40l6 52z" fill="#a35d43"/><path d="M50 396c-14-30-30-38-40-40 14 4 32 8 40 40 6-32 16-48 36-54-14 12-28 30-36 54z" style="fill:var(--leaf)"/></g>
+<rect x="-20" width="340" height="440" fill="#0b100c" style="opacity:var(--dm)"/>
+<g fill="#f2c27c" style="opacity:var(--lp)"><circle cx="56" cy="304" r="22" opacity=".3"/><circle cx="150" cy="304" r="22" opacity=".3"/><circle cx="244" cy="304" r="22" opacity=".3"/><circle cx="56" cy="304" r="8"/><circle cx="150" cy="304" r="8"/><circle cx="244" cy="304" r="8"/></g>
+</svg></div></div>
+<div class="cap"><span class="lb">01 · Avlu · Çeşme</span><h2>Önce <em>avlu</em>.</h2><p>Yüz yıllık zeytinin altında serin taş ve ince bir çeşme sesi.</p></div></section>
+
+<section class="door" aria-label="Odalar"><div class="scn"><div class="in"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Kemerli pencereli yatak odası">
+<rect x="-20" width="340" height="440" style="fill:var(--wall)"/>
+<g class="p" style="--d:4"><g clip-path="url(#cw)"><use href="#sky"/><rect x="60" y="215" width="200" height="60" style="fill:var(--sea)"/><path d="M60 215h200" stroke="#fff" stroke-opacity=".35"/><g class="dr" fill="#fff" opacity=".45"><rect x="100" y="230" width="40" height="2"/><rect x="160" y="244" width="30" height="2"/></g></g>
+<path d="M80 270V120a70 70 0 0 1 140 0v150zM150 50v220M80 180h140" fill="none" style="stroke:var(--w2)" stroke-width="5"/></g>
+<g class="p" style="--d:8"><path class="sw" style="transform-origin:60px 40px" d="M44 40h30v246H44z" fill="#efe6d3"/><path class="sw" style="transform-origin:240px 40px" d="M226 40h30v246h-30z" fill="#efe6d3"/></g>
+<path d="M-20 330h340v120H-20z" style="fill:var(--floor)"/>
+<g class="p" style="--d:12"><rect x="44" y="236" width="212" height="100" rx="8" fill="#a35d43" opacity=".9"/><rect x="34" y="300" width="232" height="66" rx="10" fill="#efe6d3"/><rect x="52" y="274" width="64" height="30" rx="13" fill="#f8f2e5"/><rect x="126" y="274" width="64" height="30" rx="13" fill="#f8f2e5"/><path d="M34 330h232v28a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8z" style="fill:var(--leaf)"/><path d="M52 366v18M248 366v18" stroke="#4e4132" stroke-width="4"/>
+<rect x="262" y="330" width="34" height="56" fill="#8a6a4a"/><path d="M270 330l5-28h12l5 28z" fill="#f3e3c3"/></g>
+<rect x="-20" width="340" height="440" fill="#0b100c" style="opacity:var(--dm)"/>
+<circle cx="282" cy="312" r="46" fill="#f2c27c" style="opacity:calc(var(--lp)*.4)"/></svg></div></div>
+<div class="cap"><span class="lb">02 · Odalar · sekiz oda</span><h2>Üç oda, üç <em>ışık</em>.</h2>
+<div class="tabs" role="tablist" aria-label="Oda seçimi"><button role="tab" aria-selected="true">Kemer</button><button role="tab" aria-selected="false">Avlu Süit</button><button role="tab" aria-selected="false">Teras</button></div><p id="rd"></p></div></section>
+
+<section class="door" aria-label="Kahvaltı"><div class="scn"><div class="in"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Kemerli teras ve kahvaltı sofrası">
+<g class="p" style="--d:3"><use href="#sky"/><rect x="-20" y="196" width="340" height="110" style="fill:var(--sea)"/><path d="M-20 196h340" stroke="#fff" stroke-opacity=".3"/></g>
+<g class="p" style="--d:7"><path fill-rule="evenodd" style="fill:var(--wall)" d="M-20 0h340v440H-20zM30 320V130a50 50 0 0 1 100 0v190zM170 320V130a50 50 0 0 1 100 0v190z"/></g>
+<path d="M-20 318h340v130H-20z" style="fill:var(--floor)"/>
+<path d="M70 120l160 330h-60z" fill="#fff6dc" style="opacity:calc(var(--su)*.16)"/>
+<g class="p" style="--d:6"><g class="sw" style="transform-origin:150px 0"><path d="M-10 18c70 12 130 4 200 40" stroke="#4e4132" stroke-width="2" fill="none"/><g style="fill:var(--leaf)"><ellipse cx="40" cy="30" rx="14" ry="5" transform="rotate(20 40 30)"/><ellipse cx="90" cy="38" rx="14" ry="5" transform="rotate(-10 90 38)"/><ellipse cx="140" cy="44" rx="14" ry="5" transform="rotate(25 140 44)"/><ellipse cx="170" cy="54" rx="14" ry="5" transform="rotate(-20 170 54)"/></g></g></g>
+<g class="p" style="--d:14"><path d="M10 346h280l12 100H-2z" fill="#f3ecdd"/><rect x="6" y="338" width="288" height="12" rx="2" fill="#e4d9c2"/>
+<ellipse cx="60" cy="334" rx="26" ry="6" fill="#fbf7ee"/><ellipse cx="60" cy="332" rx="14" ry="3" fill="#d9a05a"/>
+<path d="M104 336c0-14 8-20 24-20s24 6 24 20z" fill="#b98a58"/><path d="M104 336h48" stroke="#8a6238"/><circle cx="116" cy="324" r="4" fill="#d6a56a"/><circle cx="130" cy="322" r="4" fill="#c99556"/>
+<path d="M182 336c0-20 8-28 22-28s22 8 22 28z" fill="#a35d43"/><path d="M226 322c10-2 14 8 4 12M182 322l-10-6" stroke="#a35d43" stroke-width="3" fill="none"/>
+<g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path class="stm" d="M200 304c-6-8 6-14 0-22"/><path class="stm" style="animation-delay:1.4s" d="M210 304c-6-8 6-14 0-22"/><path class="stm" style="animation-delay:2.8s" d="M192 304c-6-8 6-14 0-22"/></g>
+<g><rect x="246" y="318" width="12" height="18" rx="2" fill="#d98f6c"/><rect x="262" y="320" width="12" height="16" rx="2" fill="#7a8660"/><rect x="278" y="316" width="10" height="20" rx="2" fill="#c9a24e"/></g></g>
+<rect x="-20" width="340" height="440" fill="#0b100c" style="opacity:var(--dm)"/>
+<g fill="#f2c27c" style="opacity:var(--lp)"><circle cx="150" cy="330" r="60" opacity=".22"/><circle cx="150" cy="150" r="5"/></g></svg></div></div>
+<div class="cap"><span class="lb">03 · Kahvaltı</span><h2>Uzun <em>sofra</em>.</h2><p>Komşu bahçelerden otlar, taş fırın ekmeği, ev reçelleri. Sofra on bire kadar kalkmaz.</p></div></section>
+
+<section class="door" aria-label="Hamam"><div class="scn"><div class="in"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Kubbeli taş hamam">
+<rect x="-20" width="340" height="440" style="fill:var(--w2)"/>
+<g class="p" style="--d:3"><path d="M-10 440V160a160 160 0 0 1 320 0v280z" style="fill:var(--wall)"/>
+<g fill="url(#sg)"><circle cx="150" cy="40" r="9"/><circle cx="92" cy="66" r="7"/><circle cx="208" cy="66" r="7"/><circle cx="56" cy="112" r="6"/><circle cx="244" cy="112" r="6"/></g>
+<g fill="#fff3d8" style="opacity:calc(var(--su)*.2);transform:translateX(calc(var(--shx)*-.5px))"><path d="M141 44h18l50 330H91z"/><path d="M85 70h14l-20 300H20z"/><path d="M201 70h14l66 300h-60z"/></g></g>
+<g class="p" style="--d:6"><path d="M20 340V250a26 26 0 0 1 52 0v90zM228 340V250a26 26 0 0 1 52 0v90z" style="fill:var(--w2)"/><path d="M30 330c0-12 8-18 16-18s16 6 16 18zM238 330c0-12 8-18 16-18s16 6 16 18z" fill="#efe6d3"/>
+<path d="M-20 300h340" stroke="#a35d43" stroke-width="5" opacity=".7"/></g>
+<path d="M-20 340h340v110H-20z" style="fill:var(--floor)"/>
+<g class="p" style="--d:12"><ellipse cx="150" cy="392" rx="130" ry="26" style="fill:var(--w2)"/><ellipse cx="150" cy="380" rx="130" ry="26" fill="#efe6d3"/><ellipse cx="150" cy="380" rx="88" ry="17" fill="none" stroke="#a35d43" stroke-opacity=".5"/><ellipse cx="150" cy="380" rx="44" ry="8" fill="none" stroke="#a35d43" stroke-opacity=".5"/></g>
+<g fill="#fff"><ellipse class="dr" cx="120" cy="300" rx="70" ry="14" opacity=".22"/><ellipse class="dr" style="animation-delay:-4s" cx="190" cy="250" rx="60" ry="12" opacity=".2"/><ellipse class="stm" cx="150" cy="350" rx="30" ry="10"/><ellipse class="stm" style="animation-delay:2s" cx="100" cy="360" rx="26" ry="9"/></g>
+<rect x="-20" width="340" height="440" fill="#0b100c" style="opacity:var(--dm)"/>
+<g fill="#f2c27c" style="opacity:var(--lp)"><circle cx="150" cy="120" r="50" opacity=".22"/><path d="M150 70v36M142 106h16l-3 14h-10z"/></g></svg></div></div>
+<div class="cap"><span class="lb">04 · Hamam</span><h2>Taşın <em>sıcağı</em>.</h2><p>Isıtılmış mermer üstünde köpük masajı ve defne buharı. Yalnızca iki kişilik.</p></div></section>
+
+<section class="door" aria-label="Teras"><div class="scn"><div class="in"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Denize bakan teras ve yelkenli">
+<g class="p" style="--d:2"><use href="#sky"/></g>
+<g class="p" style="--d:4"><rect x="-20" y="230" width="340" height="90" style="fill:var(--sea)"/><path d="M-20 230h340" stroke="#fff" stroke-opacity=".35"/>
+<g style="opacity:var(--su)"><rect class="tw" x="140" y="232" width="20" height="70" fill="#f1c9a0" style="transform:translateX(calc((var(--sx) - 150)*1px))"/></g>
+<g class="bob" style="transform-origin:224px 250px"><path d="M196 250h56l-10 11h-36z" fill="#efe6d3"/><path d="M224 210v38M224 214l-24 32h24zM227 218l18 28h-18z" fill="#f8f2e5" stroke="#8a7a5a" stroke-width="1"/></g></g>
+<g class="p" style="--d:8"><path d="M-20 312h340v140H-20z" style="fill:var(--wall)"/><path d="M-20 312h340v14H-20z" style="fill:var(--w2)"/>
+<path d="M-20 326h340v8" fill="none" stroke="#5a4628" stroke-opacity=".14"/></g>
+<path d="M-20 346h340v110H-20z" style="fill:var(--floor)"/>
+<g class="p" style="--d:5"><path d="M-20 22h340v10H-20zM20 0v22M150 0v22M280 0v22" style="fill:var(--w2);stroke:var(--w2);stroke-width:8"/><g class="sw" style="transform-origin:150px 26px;fill:var(--leaf)"><ellipse cx="40" cy="42" rx="16" ry="6"/><ellipse cx="100" cy="46" rx="18" ry="6"/><ellipse cx="200" cy="44" rx="18" ry="6"/><ellipse cx="260" cy="42" rx="16" ry="6"/></g></g>
+<g class="p" style="--d:14"><path d="M170 408l66-30 18 10-66 34z" fill="#efe6d3"/><path d="M236 378l16-12 8 8-14 14z" fill="#e4d9c2"/><path d="M180 424v-10M240 410v-8" stroke="#4e4132" stroke-width="3"/>
+<path d="M30 446l6-46h34l6 46z" fill="#a35d43"/><g class="sw" style="transform-origin:53px 400px"><path d="M53 400c-2-30 0-48-6-66" stroke="#4e4132" stroke-width="4" fill="none"/><g style="fill:var(--leaf)"><ellipse cx="38" cy="334" rx="20" ry="8" transform="rotate(-20 38 334)"/><ellipse cx="62" cy="326" rx="22" ry="8"/><ellipse cx="48" cy="350" rx="18" ry="7" transform="rotate(14 48 350)"/></g></g></g>
+<rect x="-20" width="340" height="440" fill="#0b100c" style="opacity:var(--dm)"/>
+<g fill="#f2c27c" style="opacity:var(--lp)"><circle cx="85" cy="60" r="26" opacity=".25"/><circle cx="215" cy="60" r="26" opacity=".25"/><circle cx="85" cy="56" r="6"/><circle cx="215" cy="56" r="6"/><path d="M224 214v34" stroke="#f2c27c"/></g></svg></div></div>
+<div class="cap"><span class="lb">05 · Teras · tekne</span><h2>Günün <em>sonu</em>.</h2><p>Gün batımı terasta; ardından Kaptan Selim'le tekneyle sessiz koylara.</p></div></section>
+</main>
+<div class="vt">Konsept tasarım · kurgusal işletme</div>
+
+<div class="bar">
+<div class="nv"><button class="ar" id="pv" aria-label="Önceki mekân"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button>
+<div class="pgw"><span class="lb" id="pl">01 / 05 · Avlu</span><div class="pg"><i id="pf"></i></div></div>
+<button class="ar" id="nx" aria-label="Sonraki mekân"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
+<div class="dy"><div class="hr"><label for="dy">Gün akışı</label><b id="tm">08:00 · Sabah</b></div><input type="range" id="dy" min="0" max="1000" value="230"></div>
+</div>
+</div>
+
+<div class="ov" id="menu" role="dialog" aria-modal="true" aria-label="Dizin" inert>
+<div class="ovin"><div class="oh"><span class="lb">Dizin</span><button class="btn" data-close>Kapat</button></div>
+<nav class="mn" aria-label="Mekânlar"><a href="#" data-go="0"><span>01</span>Avlu</a><a href="#" data-go="1"><span>02</span>Odalar</a><a href="#" data-go="2"><span>03</span>Kahvaltı</a><a href="#" data-go="3"><span>04</span>Hamam</a><a href="#" data-go="4"><span>05</span>Teras</a>
+<button class="btn fill" id="mres">Konağı ayırt</button>
+<p>Taş Konak, Ilıca yolu, Çeşme / İzmir. Sekiz oda.<br><span class="lb" style="color:var(--mute)">Konsept tasarım · kurgusal işletme</span></p></nav></div></div>
+
+<div class="ov" id="res" role="dialog" aria-modal="true" aria-labelledby="rt" inert>
+<div class="ovin"><div class="oh"><h2 id="rt">Konağı <em>ayırt</em></h2><button class="btn" data-close>Kapat</button></div>
+<div id="rform" class="rg">
+<section><h3 class="lb">Tarih</h3><div class="cn"><button class="ar" id="mp" aria-label="Önceki ay"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button class="ar" id="mnx" aria-label="Sonraki ay"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div><div class="cal" id="cal"></div></section>
+<section><h3 class="lb">Misafir</h3>
+<div class="stp"><div>Yetişkin</div><div><button class="ar" data-s="a-1" aria-label="Yetişkin azalt">&minus;</button><output id="oa">2</output><button class="ar" data-s="a1" aria-label="Yetişkin artır">+</button></div></div>
+<div class="stp"><div>Çocuk<small>0-12 yaş</small></div><div><button class="ar" data-s="c-1" aria-label="Çocuk azalt">&minus;</button><output id="oc">0</output><button class="ar" data-s="c1" aria-label="Çocuk artır">+</button></div></div>
+<h3 class="lb" style="margin-top:26px">Oda</h3><div id="rooms"></div>
+<dl class="sm" id="sm" style="margin-top:20px"></dl></section>
+<div class="tb"><div><span class="lb" id="tn">Tarih seçin</span><div class="tot" id="tt">0 ₺</div></div><button class="btn fill" id="ok" disabled>Tamamla</button></div>
+</div>
+<div id="conf" hidden><div class="cf"><span class="lb">Konsept</span><h2 tabindex="-1" id="ch">Konsept: gerçek rezervasyon yok</h2><p>Bu, bir portfolyo tasarım örneğidir. Aşağıdaki özet yalnızca gösterim içindir; hiçbir kayıt yapılmadı.</p><dl class="sm" id="cs"></dl><p class="ref" id="rf"></p><div class="bt"><button class="btn" id="nw">Yeni arama</button><button class="btn fill" data-close>Kapat</button></div><p style="margin-top:20px;font-size:13px">Konsept tasarım</p></div></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var R=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var rail=$('#rail'),doors=$$('.door'),N=doors.length,NM=['Avlu','Odalar','Kahvaltı','Hamam','Teras'],cur=0;
+var cl=function(v,a,b){return Math.min(b,Math.max(a,v))},pad=function(n){return(n<10?'0':'')+n};
+/* rail */
+function go(i){i=cl(i,0,N-1);var d=doors[i];rail.scrollTo({left:d.offsetLeft-(rail.clientWidth-d.offsetWidth)/2,behavior:rm?'auto':'smooth'})}
+var tk=0;
+function upd(){tk=0;var w=doors[0].offsetWidth,mx=rail.scrollWidth-rail.clientWidth,i=cl(Math.round(rail.scrollLeft/w),0,N-1);
+$('#pf').style.transform='scaleX('+(mx>0?rail.scrollLeft/mx:0)+')';
+if(i!==cur||!upd.d){upd.d=1;cur=i;doors.forEach(function(d,k){d.classList.toggle('on',k===i)});$('#pl').textContent=pad(i+1)+' / '+pad(N)+' · '+NM[i];$('#pv').disabled=i===0;$('#nx').disabled=i===N-1}}
+rail.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});
+$('#pv').onclick=function(){go(cur-1)};$('#nx').onclick=function(){go(cur+1)};
+var lock=0,lt;
+rail.addEventListener('wheel',function(e){if(innerWidth<900||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();clearTimeout(lt);lt=setTimeout(function(){lock=0},150);if(!lock&&Math.abs(e.deltaY)>4){lock=1;go(cur+(e.deltaY>0?1:-1))}},{passive:false});
+var dn=0,x0=0,s0=0,i0=0;
+rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button||e.target.closest('button,a,input'))return;dn=1;i0=cur;x0=e.clientX;s0=rail.scrollLeft;rail.classList.add('drag');rail.setPointerCapture(e.pointerId)});
+rail.addEventListener('pointermove',function(e){if(dn)rail.scrollLeft=s0-(e.clientX-x0)});
+function up(e){if(!dn)return;dn=0;rail.classList.remove('drag');var d=x0-e.clientX;go(i0+(Math.abs(d)>60?(d>0?1:-1):0))}
+rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);
+document.addEventListener('keydown',function(e){var o=$('.ov.open');if(e.key==='Escape'&&o){shut(o);return}if(o||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+/* parallax */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm)doors.forEach(function(d){var q=0,ex,ey;
+d.addEventListener('pointermove',function(e){ex=e.clientX;ey=e.clientY;if(!q){q=1;requestAnimationFrame(function(){q=0;var r=d.getBoundingClientRect();d.style.setProperty('--px',cl((ex-r.left-r.width/2)/(r.width/2),-1,1).toFixed(3));d.style.setProperty('--py',cl((ey-r.top-r.height/2)/(r.height/2),-1,1).toFixed(3))})}});
+d.addEventListener('pointerleave',function(){d.style.setProperty('--px',0);d.style.setProperty('--py',0)})});
+/* day light */
+var KS=[[0,'#e9c9b0','#f6e6cc','#e4d3b6','#c9b693','#6c7857','#d6c4a2','#f0e5d5','#a7b7ad',.16,.05],
+[.22,'#bfd4d3','#f4eddc','#eadcc3','#cfbc99','#66734f','#dccaa7','#f3ecdf','#8fb0ae',.12,0],
+[.45,'#9ec2cc','#eef0e3','#efe3cd','#d3c09d','#5e6c48','#e0cfad','#f5efe3','#7fa7ab',.07,0],
+[.7,'#d49a78','#f0c999','#d8b48e','#b08d69','#55603f','#c9a47c','#ead3b6','#b98f77',.2,.08],
+[.86,'#26343a','#a2634a','#6e5a4a','#4d4137','#333d2c','#5b4a3c','#2f2b25','#3a3a3d',.08,.4],
+[1,'#121918','#26312d','#3a3d32','#2a2d25','#232a1f','#33342b','#1c211a','#1d2a2b',0,.55]],
+V=['s1','s2','wall','w2','leaf','floor','bg','sea','sh','dm'];
+function hx(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function mix(a,b,f){if(typeof a==='number')return a+(b-a)*f;var p=hx(a),q=hx(b);return'#'+p.map(function(v,i){return pad2(Math.round(v+(q[i]-v)*f))}).join('')}
+function pad2(n){return(n<16?'0':'')+n.toString(16)}
+function ss(a,b,x){x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+function day(t){var i=0;while(i<KS.length-2&&t>KS[i+1][0])i++;var a=KS[i],b=KS[i+1],f=cl((t-a[0])/(b[0]-a[0]),0,1),s=R.style,bg;
+V.forEach(function(k,j){var v=mix(a[j+1],b[j+1],f);if(k==='bg')bg=v;s.setProperty('--'+k,v)});
+var u=cl(t/.82,0,1),m=cl((t-.72)/.28,0,1),sx=40+u*220,c=hx(bg),dark=(.299*c[0]+.587*c[1]+.114*c[2])/255<.42;
+s.setProperty('--sx',sx);s.setProperty('--sy',330-Math.sin(u*Math.PI)*230);s.setProperty('--su',1-ss(.7,.84,t));
+s.setProperty('--mx',270-m*220);s.setProperty('--my',320-Math.sin(m*Math.PI)*230);s.setProperty('--mo',ss(.78,.92,t));
+s.setProperty('--st',ss(.8,.96,t));s.setProperty('--lp',ss(.58,.78,t));s.setProperty('--shx',(150-sx)*.35);
+s.setProperty('--fg',dark?'#efe6d3':'#272b1f');s.setProperty('--mute',dark?'#b9ae97':'#625f4d');s.setProperty('--acc',dark?'#dc9a80':'#a35d43');
+s.setProperty('--accfg',dark?'#1c1a10':'#fff');s.setProperty('--line',dark?'rgba(239,230,211,.24)':'rgba(39,43,31,.2)');
+var h=Math.round((6+t*18)*12)/12,hh=Math.floor(h)%24,mm=Math.round((h%1)*60);
+var nm=t<.28?'Sabah':t<.55?'Öğle':t<.8?'Akşam':'Gece';$('#tm').textContent=pad(hh)+':'+pad(mm)+' · '+nm}
+var dy=$('#dy');dy.addEventListener('input',function(){day(dy.value/1000)});day(dy.value/1000);
+/* rooms */
+var RM=[{n:'Kemer Oda',p:9800,c:2,d:'28 m², deniz manzaralı, özel balkon. Gecelik 9.800\u00a0₺\'den.'},{n:'Avlu Süit',p:14500,c:3,d:'42 m², zeytinli özel avlu, şömine, taş küvet. 14.500\u00a0₺\'den.'},{n:'Teras Süit',p:21000,c:4,d:'55 m², çatı terası ve jakuzi, gün batımına bakar. 21.000\u00a0₺\'den.'}],room=0;
+var tabs=$$('.tabs button');
+function setRoom(i){room=i;tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});$('#rd').textContent=RM[i].d;var r=$$('#rooms input')[i];if(r&&!r.disabled){r.checked=true}calc()}
+tabs.forEach(function(b,i){b.onclick=function(){setRoom(i)}});
+/* overlays */
+var opener;
+function show(o,b){opener=b||document.activeElement;o.inert=false;o.classList.add('open');$('#app').inert=true;$('[data-close]',o).focus({preventScroll:true})}
+function shut(o){o.classList.remove('open');o.inert=true;$('#app').inert=false;if(opener)opener.focus()}
+$$('.ov [data-close]').forEach(function(b){b.addEventListener('click',function(){shut(b.closest('.ov'))})});
+$('#mbtn').onclick=function(e){show($('#menu'),e.currentTarget)};
+$$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();shut($('#menu'));go(+a.dataset.go)})});
+$('#mres').onclick=function(){shut($('#menu'));openRes($('#rbtn'))};
+$('#rbtn').onclick=function(e){openRes(e.currentTarget)};
+function openRes(b){$('#rform').hidden=false;$('#conf').hidden=true;show($('#res'),b);$('#res .ovin').scrollTop=0}
+/* reservation */
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+var today=new Date();today.setHours(0,0,0,0);var vm=0,ci=0,co=0,ad=2,ch=0;
+function tl(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₺'}
+function fd(t){var d=new Date(t);return d.getDate()+' '+AY[d.getMonth()]+' '+GN[(d.getDay()+6)%7]}
+function mo(o){var f=new Date(today.getFullYear(),today.getMonth()+o,1),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),h='<div class="mo"><h4>'+AY[f.getMonth()]+' '+f.getFullYear()+'</h4><div class="g w">'+GN.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div><div class="g">'+'<span></span>'.repeat((f.getDay()+6)%7);
+for(var i=1;i<=n;i++){var d=new Date(f.getFullYear(),f.getMonth(),i);h+='<button type="button" class="d" data-t="'+d.getTime()+'" aria-label="'+i+' '+AY[d.getMonth()]+' '+d.getFullYear()+'"'+(d<today?' disabled':'')+'>'+i+'</button>'}
+return h+'</div></div>'}
+function cal(){$('#cal').innerHTML=mo(vm)+mo(vm+1);$('#mp').disabled=vm===0;paint()}
+function paint(){$$('.d').forEach(function(b){var t=+b.dataset.t,s=t===ci,e=t===co;b.className='d'+(s?' s':'')+(e?' e':'')+(ci&&co&&t>ci&&t<co?' r':'');b.setAttribute('aria-pressed',s||e)})}
+$('#cal').addEventListener('click',function(e){var b=e.target.closest('.d');if(!b)return;var t=+b.dataset.t;if(!ci||co||t<=ci){ci=t;co=0}else co=t;paint();calc()});
+$('#mp').onclick=function(){vm--;cal()};$('#mnx').onclick=function(){vm++;cal()};
+$$('[data-s]').forEach(function(b){b.onclick=function(){var k=b.dataset.s;if(k[0]==='a')ad=cl(ad+ +k.slice(1),1,4);else ch=cl(ch+ +k.slice(1),0,3);calc()}});
+$('#rooms').innerHTML=RM.map(function(r,i){return'<label class="rc"><input type="radio" name="rm" value="'+i+'"><span class="bx"><span><b>'+r.n+'</b><small>En fazla '+r.c+' misafir</small></span><span class="pr">'+tl(r.p)+'<small style="display:block">gece</small></span></span></label>'}).join('');
+$$('#rooms input').forEach(function(r,i){r.onchange=function(){room=i;setRoom(i)}});
+function calc(){var g=ad+ch;while(ad+ch>4){ch>0?ch--:ad--}g=ad+ch;
+if(RM[room].c<g){var k=RM.findIndex(function(r){return r.c>=g});room=k;tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===k)});$('#rd').textContent=RM[k].d}
+$$('#rooms input').forEach(function(r,i){r.disabled=RM[i].c<g;r.checked=i===room});
+$('#oa').textContent=ad;$('#oc').textContent=ch;
+$$('[data-s]').forEach(function(b){var k=b.dataset.s,p=k[0]==='a';b.disabled=k.slice(1)>0?g>=4||(!p&&ch>=3):(p?ad<=1:ch<=0)});
+var n=ci&&co?Math.round((co-ci)/864e5):0,x=Math.max(0,g-2),r=RM[room],nt=r.p+x*1500,tot=n*nt;
+$('#sm').innerHTML='<div><dt>Giriş</dt><dd>'+(ci?fd(ci):'—')+'</dd></div><div><dt>Çıkış</dt><dd>'+(co?fd(co):'—')+'</dd></div><div><dt>'+r.n+'</dt><dd>'+(n?n+' gece × '+tl(r.p):'—')+'</dd></div><div><dt>Ek misafir</dt><dd>'+(x&&n?x+' × 1.500 ₺ × '+n+' gece':'—')+'</dd></div>';
+$('#tn').textContent=n?n+' gece · '+g+' misafir':'Tarih seçin';$('#tt').textContent=tl(tot);$('#ok').disabled=!n;calc.v={n:n,g:g,r:r,tot:tot}}
+$('#ok').onclick=function(){var v=calc.v;$('#cs').innerHTML='<div><dt>Oda</dt><dd>'+v.r.n+'</dd></div><div><dt>Tarih</dt><dd>'+fd(ci)+' – '+fd(co)+'</dd></div><div><dt>Süre</dt><dd>'+v.n+' gece</dd></div><div><dt>Misafir</dt><dd>'+v.g+'</dd></div><div><dt>Toplam</dt><dd>'+tl(v.tot)+'</dd></div>';
+$('#rf').textContent='Örnek no TK-'+(10000+Math.floor(Math.random()*89999));$('#rform').hidden=true;$('#conf').hidden=false;$('#res .ovin').scrollTop=0;$('#ch').focus({preventScroll:true})};
+$('#nw').onclick=function(){ci=co=0;paint();calc();$('#rform').hidden=false;$('#conf').hidden=true;$('#res .ovin').scrollTop=0;$('#rt').parentNode.querySelector('[data-close]').focus()};
+cal();setRoom(0);upd();
+})();
+</script>
+</body>
+</html>

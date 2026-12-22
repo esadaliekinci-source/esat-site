@@ -25,6 +25,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<div id="inapp" role="status"><span id="inapp-t"></span><button type="button" id="inapp-x" aria-label="Close">OK</button></div>
 <div id="bar"></div>
 
 <style>
@@ -279,7 +280,9 @@ h2{font-size:clamp(38px,6vw,72px);line-height:1.02}
 .final p{margin:20px 0 34px;max-width:42ch;font-size:19px;opacity:.9}
 .final .btn.p{background:#141414;border-color:#141414;color:#fff}
 .final .btn.p:hover{background:#fff;color:#141414;border-color:#fff}
-.final .tel{margin-top:22px;font:400 30px "Instrument Serif",serif}
+.final .tel{display:block;margin-top:22px;color:inherit;text-decoration:none;font:400 30px "Instrument Serif",serif}
+.final .alt{display:flex;gap:18px;align-items:center;margin-top:10px;flex-wrap:wrap}.final .alt a{color:#fff;opacity:.85;font:500 14px "Inter Tight";text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}.final .alt .share{margin-top:0;min-height:44px}
+#inapp{display:none;position:sticky;top:0;z-index:80;background:#141414;color:#f3f0e8;padding:10px 16px;font:500 13.5px/1.4 "Inter Tight",sans-serif;text-align:center}#inapp.on{display:block}#inapp button{background:none;border:0;color:#ff8a66;font:inherit;text-decoration:underline;margin-left:8px;cursor:pointer;padding:6px}
 .share{margin-top:12px;color:#fff;opacity:.85;font:500 14px "Inter Tight";background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:0}
 .share:hover{opacity:1}
 footer{padding:34px 0 46px;color:var(--mut);font-size:14px}
@@ -311,7 +314,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="fl">
     <h2 data-i="h2d"></h2><p data-i="l4"></p>
     <a class="btn p mag" href="https://wa.me/905434271533"><span data-i="cta1"></span><span class="arr">→</span></a>
-    <div class="tel">+90 543 427 15 33</div>
+    <a class="tel" id="telA" href="tel:+905434271533">+90 543 427 15 33</a>
+    <div class="alt"><a href="tel:+905434271533" data-i="call"></a><button type="button" class="share" id="cnum" data-i="cnum"></button></div>
     <button class="share" id="share" data-i="share"></button>
   </div>
   <form class="fr" id="cf" novalidate>
@@ -359,7 +363,7 @@ tr:{n1:"Hizmetler",n5:"Projeler",n2:"Süreç",n3:"Hakkımda",n4:"İletişim",pil
  s1t:"Anlat",s1p:"WhatsApp'tan işini ve ne istediğini kısaca yaz.",s2t:"Tasarla",s2p:"Net fiyat ve plan paylaşırım, taslağı birlikte şekillendiririz.",s3t:"Yayına al",s3p:"Siten yayında. Sonrasında da destek vermeye devam ederim.",
  st1:"Ulaşılabilir",st2:"Mobil uyumlu",st3:"Dil: TR / EN",st4:"Tek muhatap",
  e3:"Hakkımda",h2c:"Senin işini kendi işim gibi görürüm.",l3:"Web sitesi sadece bir tasarım değil, müşteri getiren bir araçtır. Siteni bu gözle yapıyorum.",t1:"Dürüst ve net iletişim",t2:"Zamanında teslim",t3:"Tavsiye üzerine büyüyen bir iş",
- h2d:"Siteni birlikte kuralım.",l4:"Bir mesaj uzağındayım. Soru sormak ücretsiz.",share:"Bu sayfayı paylaş",copied:"Bağlantı kopyalandı"},
+ h2d:"Siteni birlikte kuralım.",l4:"Bir mesaj uzağındayım. Soru sormak ücretsiz.",share:"Bu sayfayı paylaş",call:"Ara",cnum:"Numarayı kopyala",ncop:"Numara kopyalandı",inapp:"WhatsApp açılmazsa sağ üstteki üç nokta menüsünden 'Tarayıcıda aç' de ya da aşağıdan numarayı kopyala.",copied:"Bağlantı kopyalandı"},
 en:{n1:"Services",n5:"Projects",n2:"Process",n3:"About",n4:"Contact",pill:"Web design · İzmir",
  h1:"A *website* worthy of your business.",sub:"Help customers find you online, trust you and reach you. I build fast, clean sites that work perfectly on phones.",
  cta1:"Message on WhatsApp",cta2:"What I do",
@@ -382,7 +386,7 @@ en:{n1:"Services",n5:"Projects",n2:"Process",n3:"About",n4:"Contact",pill:"Web d
  s1t:"Tell me",s1p:"Message me on WhatsApp about your business and what you want.",s2t:"Design",s2p:"I share a clear price and plan, and we shape the draft together.",s3t:"Go live",s3p:"Your site is online, and I keep supporting you afterwards.",
  st1:"Reachable",st2:"Mobile friendly",st3:"Languages TR / EN",st4:"One contact person",
  e3:"About me",h2c:"I treat your business like my own.",l3:"A website isn't just a design, it's a tool that brings customers. That's how I build yours.",t1:"Honest, clear communication",t2:"Delivered on time",t3:"A business that grows by word of mouth",
- h2d:"Let's build your site.",l4:"I'm one message away. Asking is free.",share:"Share this page",copied:"Link copied"}
+ h2d:"Let's build your site.",l4:"I'm one message away. Asking is free.",share:"Share this page",call:"Call",cnum:"Copy number",ncop:"Number copied",inapp:"If WhatsApp does not open, use the three-dot menu at the top right and choose 'Open in browser', or copy the number below.",copied:"Link copied"}
 };
 let L=(navigator.language||"").toLowerCase().startsWith("tr")?"tr":"en";try{const s=localStorage.getItem("lang");if(s==="tr"||s==="en")L=s}catch(e){}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -397,13 +401,17 @@ function projects(){const t=T[L],c=$("#scroller");c.textContent="";PJ.forEach(p=
 function slide(n){const c=$("#scroller"),w=c.querySelector(".proj");c.scrollBy({left:n*(w.offsetWidth+20),behavior:"smooth"})}
 function padS(){const c=$("#scroller"),x=c.parentElement.getBoundingClientRect().left;c.style.margin="0 -"+x+"px";c.style.paddingInline=x+"px";c.style.scrollPaddingInline=x+"px"}addEventListener("resize",padS);
 $("#pprev").onclick=()=>slide(-1);$("#pnext").onclick=()=>slide(1);
-function plans(){const t=T[L],c=$("#plans");c.textContent="";t.plans.forEach((p,i)=>{const d=document.createElement("div");d.className="plan rv"+(p[4]?" hot":"");d.style.setProperty("--d",i*.08+"s");d.innerHTML=(p[4]?'<span class="badge"></span>':"")+'<h3></h3><p class="for"></p><div class="price"><span></span><small></small></div><ul></ul><a class="btn p"></a>';if(p[4])d.querySelector(".badge").textContent=t.pbest;d.querySelector("h3").textContent=p[0];d.querySelector(".for").textContent=p[1];d.querySelector(".price span").textContent=p[2]+" TL";d.querySelector(".price small").textContent=t.pfrom;const u=d.querySelector("ul");p[3].forEach(x=>{const li=document.createElement("li");li.textContent=x;u.appendChild(li)});const a=d.querySelector("a");a.textContent=t.pask;a.href="https://wa.me/905434271533?text="+encodeURIComponent((L==="tr"?"Merhaba, ":"Hello, ")+p[0]+(L==="tr"?" paketi hakkında bilgi almak istiyorum.":" package, I'd like some info."));c.appendChild(d);io.observe(d)})}
+const WA_NUM="905434271533";
+const waUrl=t=>"https://wa.me/"+WA_NUM+(t?"?text="+encodeURIComponent(t):"");
+function plans(){const t=T[L],c=$("#plans");c.textContent="";t.plans.forEach((p,i)=>{const d=document.createElement("div");d.className="plan rv"+(p[4]?" hot":"");d.style.setProperty("--d",i*.08+"s");d.innerHTML=(p[4]?'<span class="badge"></span>':"")+'<h3></h3><p class="for"></p><div class="price"><span></span><small></small></div><ul></ul><a class="btn p"></a>';if(p[4])d.querySelector(".badge").textContent=t.pbest;d.querySelector("h3").textContent=p[0];d.querySelector(".for").textContent=p[1];d.querySelector(".price span").textContent=p[2]+" TL";d.querySelector(".price small").textContent=t.pfrom;const u=d.querySelector("ul");p[3].forEach(x=>{const li=document.createElement("li");li.textContent=x;u.appendChild(li)});const a=d.querySelector("a");a.textContent=t.pask;a.href=waUrl((L==="tr"?"Merhaba, ":"Hello, ")+p[0]+(L==="tr"?" paketi hakkında bilgi almak istiyorum.":" package, I'd like some info."));c.appendChild(d);io.observe(d)})}
 function faq(){const t=T[L],c=$("#faqList");c.textContent="";t.faq.forEach(q=>{const d=document.createElement("details"),s=document.createElement("summary"),a=document.createElement("div");s.textContent=q[0];a.className="ans";a.textContent=q[1];d.appendChild(s);d.appendChild(a);c.appendChild(d)})}
 function selOpts(){const t=T[L],sel=$("#cf-pack"),cur=sel.selectedIndex;sel.textContent="";t.fopts.forEach((o,i)=>{const e=document.createElement("option");e.value=i;e.textContent=o;sel.appendChild(e)});sel.selectedIndex=cur>0?cur:0;$("#cf-link").textContent=t.flink;$$("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]||"")}
 function cfMsg(){const t=T[L],g=i=>$(i).value.trim(),n=g("#cf-name"),m=g("#cf-msg"),p=g("#cf-phone"),si=$("#cf-pack").selectedIndex,sv=si>0?t.fopts[si]:"";const lines=[t.msg[0].replace("{n}",n)];if(sv)lines.push(t.msg[1].replace("{s}",sv));lines.push(t.msg[2].replace("{m}",m));if(p)lines.push(t.msg[3].replace("{p}",p));return lines.join("\n")}
-$("#cf").addEventListener("submit",e=>{e.preventDefault();const t=T[L],err=$("#cf-err");err.textContent="";if(!$("#cf-name").value.trim()){err.textContent=t.ferr1;$("#cf-name").focus();return}if(!$("#cf-msg").value.trim()){err.textContent=t.ferr2;$("#cf-msg").focus();return}const url="https://wa.me/905434271533?text="+encodeURIComponent(cfMsg());const a=$("#cf-link");a.href=url;$("#cf-fall").classList.add("on");a.click()});
+$("#cf").addEventListener("submit",e=>{e.preventDefault();const t=T[L],err=$("#cf-err");err.textContent="";if(!$("#cf-name").value.trim()){err.textContent=t.ferr1;$("#cf-name").focus();return}if(!$("#cf-msg").value.trim()){err.textContent=t.ferr2;$("#cf-msg").focus();return}const url=waUrl(cfMsg());const a=$("#cf-link");a.href=url;$("#cf-fall").classList.add("on");setTimeout(()=>{location.href=url},60)});
+$("#cnum").onclick=async()=>{const b=$("#cnum"),old=b.textContent;try{await navigator.clipboard.writeText("+905434271533")}catch(e){const r=document.createRange();r.selectNodeContents($("#telA"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}b.textContent=T[L].ncop;setTimeout(()=>b.textContent=old,2000)};
+{const ua=navigator.userAgent||"";if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\/|MicroMessenger|Twitter/i.test(ua)){const n=$("#inapp");$("#inapp-t").textContent=T[L].inapp;n.classList.add("on");$("#inapp-x").onclick=()=>n.classList.remove("on")}}
 $("#cf-copy").onclick=async()=>{const b=$("#cf-copy"),old=b.textContent;try{await navigator.clipboard.writeText(cfMsg())}catch(e){}b.textContent=T[L].fcopied;setTimeout(()=>b.textContent=old,2000)};
-function apply(){const t=T[L];document.documentElement.lang=L;$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});headline(t);rows(t);projects();plans();faq();selOpts();$("#lang").textContent=L==="tr"?"EN":"TR"}
+function apply(){const t=T[L];$("#inapp-t").textContent=t.inapp;document.documentElement.lang=L;$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});headline(t);rows(t);projects();plans();faq();selOpts();$("#lang").textContent=L==="tr"?"EN":"TR"}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 $$(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const to=+e.target.dataset.to,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});

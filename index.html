@@ -21,11 +21,22 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Inter Tight",sy
 h1,h2,h3,.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--acc);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 -120px 0;z-index:-1;pointer-events:none;--g:rgba(20,20,20,.075);background-image:linear-gradient(to right,var(--g) 1px,transparent 1px),linear-gradient(to bottom,var(--g) 1px,transparent 1px);background-size:56px 56px;background-position:center top}
+[data-theme=dark] body::before{--g:rgba(241,238,230,.075)}
+@media (max-width:760px){body::before{background-size:40px 40px}}
+.orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--o:.34}
+[data-theme=dark] .orbs{--o:.36}
+.orbs i{position:absolute;border-radius:50%;width:var(--s);height:var(--s);opacity:var(--o);background:radial-gradient(circle,rgb(var(--c)) 0,rgba(var(--c),.55) 32%,rgba(var(--c),.16) 56%,rgba(var(--c),0) 70%);will-change:transform;animation:orb 26s ease-in-out infinite alternate}
+.orbs i:nth-child(1){--c:255,98,48;--s:min(720px,120vw);right:-12vw;top:-16vh;--x:-7vw;--y:9vh}
+.orbs i:nth-child(2){--c:92,96,255;--s:min(640px,110vw);left:-16vw;top:34vh;--x:9vw;--y:-8vh;animation-duration:32s}
+.orbs i:nth-child(3){--c:20,184,150;--s:min(560px,100vw);right:6vw;bottom:-24vh;--x:-10vw;--y:-7vh;animation-duration:38s}
+@keyframes orb{to{transform:translate3d(var(--x),var(--y),0) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div id="inapp" role="status"><span id="inapp-t"></span><button type="button" id="inapp-x" aria-label="Close">OK</button></div>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="bar"></div>
 
 <style>
@@ -93,7 +104,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>EA</i><span>Esat Ali Ekinci</span></a>
-  <div class="links"><a href="#services" data-i="n1"></a><a href="#projects" data-i="n5"></a><a href="#pricing" data-i="n6"></a><a href="#how" data-i="n2"></a><a href="#about" data-i="n3"></a><a href="#contact" data-i="n4"></a></div>
+  <div class="links"><a href="#services" data-i="n1"></a><a href="#projects" data-i="n5"></a><a href="#how" data-i="n2"></a><a href="#about" data-i="n3"></a><a href="#contact" data-i="n4"></a></div>
   <div class="right"><button class="theme" id="theme" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="lang" id="lang" aria-label="Language">EN</button><a class="btn p s" href="https://wa.me/905434271533">WhatsApp</a></div>
 </div></nav>
 
@@ -127,6 +138,34 @@ h1 em{font-style:italic;color:var(--acc)}
   </div>
   <div class="tags"><div><b data-i="g1t"></b><span data-i="g1p"></span></div><div><b data-i="g2t"></b><span data-i="g2p"></span></div><div><b data-i="g3t"></b><span data-i="g3p"></span></div><div><b data-i="g4t"></b><span data-i="g4p"></span></div></div>
 </div></header>
+
+<style>
+#world{padding:0;border:0;height:640vh;position:relative;margin-bottom:-40vh}
+#services{position:relative;z-index:1;border-top:0}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wstep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wskip{z-index:1;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:26px;min-height:44px;display:flex;align-items:center;font:500 14.5px "Inter Tight",sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:4px;transition:opacity .3s}
+.wskip.lt{color:rgba(243,240,232,.76)}
+nav{opacity:.999;transition:background-color .35s,border-color .35s,color .35s}
+@media (max-width:960px){nav .links{display:none}}
+nav.sp{--paper:#07080c;--ink:#f3f0e8;--mut:#a5a39c;--line:rgba(243,240,232,.18);color:var(--ink)}
+.in-w .fab{transform:translateY(200%)!important}
+@media (min-width:861px),(min-aspect-ratio:5/4){.wskip{left:auto;right:max(4.5vw,calc((100% - 1160px)/2));transform:none}}
+@media (max-width:860px) and (max-aspect-ratio:5/4){.wskip{bottom:9vh}#world{height:600vh}}
+#world.nogl{height:auto;margin-bottom:0;padding:70px 0}
+.nogl .stage{position:static;height:auto;display:grid;gap:48px;padding:0 24px}
+.nogl #gl,.nogl .wskip{display:none}
+.nogl .wstep{position:static;width:auto;height:auto;clip-path:none;white-space:normal}.nogl .wstep h2{font-size:clamp(36px,5vw,74px);line-height:1.05}.nogl .wstep p{margin-top:14px;color:var(--mut)}
+</style>
+<section id="world"><div class="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wstep"><h2 data-i="w1"></h2><p data-i="w1p"></p></div>
+  <div class="wstep lt"><h2 data-i="w2"></h2><p data-i="w2p"></p></div>
+  <div class="wstep lt"><h2 data-i="w3"></h2><p data-i="w3p"></p></div>
+  <div class="wstep lt"><h2 data-i="w4"></h2><p data-i="w4p"></p></div>
+  <a class="wskip" href="#services" data-i="wsk"></a>
+</div></section>
 
 <style>
 section{padding:clamp(64px,10vw,120px) 0;border-top:1px solid var(--line)}
@@ -184,26 +223,7 @@ h2{font-size:clamp(38px,6vw,72px);line-height:1.02}
 </section>
 
 <style>
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
-.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;padding:30px 26px 28px;background:color-mix(in srgb,var(--ink) 3%,var(--paper))}
-.plan.hot{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.plan .badge{position:absolute;top:-13px;left:26px;background:var(--acc);color:#fff;font:600 12px "Inter Tight";letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.plan h3{font-size:30px}
-.plan .for{margin-top:4px;color:var(--mut);font-size:15px;min-height:46px}
-.plan.hot .for{color:var(--invm)}
-.price{margin:18px 0 4px;font:400 clamp(44px,5vw,60px)/1 "Instrument Serif",serif;letter-spacing:-.02em}
-.price small{display:block;margin-top:8px;font:500 14px "Inter Tight";letter-spacing:0;color:var(--mut)}
-.plan.hot .price small{color:var(--invm)}
-.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:11px;border-top:1px solid var(--line);padding-top:20px}
-.plan.hot ul{border-color:var(--invl)}
-.plan li{display:flex;gap:11px;font-size:15.5px}
-.plan li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:9px}
-.plan .btn{margin-top:auto;justify-content:center;width:100%}
-.plan.hot .btn.p{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.plan.hot .btn.p:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pfoot{margin-top:22px;color:var(--mut);font-size:14.5px;max-width:70ch}
-@media (max-width:900px){.plans{grid-template-columns:1fr;gap:26px}.plan .for{min-height:0}}
-@media (hover:none){.plan.hot .btn.p:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}}
 .faq{border-top:1px solid var(--ink);max-width:860px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;min-height:60px;font:400 clamp(21px,2.6vw,28px)/1.2 "Instrument Serif",serif}
@@ -214,11 +234,6 @@ h2{font-size:clamp(38px,6vw,72px);line-height:1.02}
 @keyframes ans{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (hover:hover){.faq summary:hover{color:var(--acc)}}
 </style>
-<section id="pricing"><div class="wrap">
-  <div class="head rv"><div><div class="eyebrow" data-i="e6"></div><h2 data-i="h2f"></h2></div><p class="lead" data-i="l6"></p></div>
-  <div class="plans" id="plans"></div>
-  <p class="pfoot rv" data-i="pfoot"></p>
-</div></section>
 
 <section id="faq"><div class="wrap">
   <div class="head rv"><div><div class="eyebrow" data-i="e7"></div><h2 data-i="h2g"></h2></div></div>
@@ -341,46 +356,34 @@ const ICON=[
 '<svg viewBox="0 0 34 34"><path d="M6 24 17 6l11 18H6zM17 14v5"/><path d="M13 29h8"/></svg>',
 '<svg viewBox="0 0 34 34"><path d="M24 6a6 6 0 0 0-7 8L6 25l3 3 11-11a6 6 0 0 0 8-7l-4 4-3-1-1-3 4-4z"/></svg>'];
 const T={
-tr:{n1:"Hizmetler",n5:"Projeler",n2:"Süreç",n3:"Hakkımda",n4:"İletişim",pill:"Web tasarım · İzmir",
+tr:{w1:"Her şey boş bir kareyle başlar.",w1p:"Fikrin ve boş bir sayfa. Başlamak için bu yeter.",w2:"Parça parça kurarım.",w2p:"Sayfa sayfa, ayrıntı ayrıntı. Nasıl şekillendiğini sen de görürsün.",w3:"Nasıl istersen öyle olur.",w3p:"Renk, biçim, hava. Sen söyle, baştan aşağı değişsin.",ws1:"Doğal",ws2:"Cesur",ws3:"Neon",w4:"Sonra bütün dünyaya açılır.",w4p:"Senden her telefona, gece gündüz.",wsk:"Hizmetlere geç",n1:"Hizmetler",n5:"Projeler",n2:"Süreç",n3:"Hakkımda",n4:"İletişim",pill:"Web tasarım · İzmir",
  h1:"İşine yakışan bir *web sitesi.*",sub:"Müşterilerin seni internette bulsun, güvensin ve sana ulaşsın. Hızlı, sade ve telefonda kusursuz çalışan siteler yapıyorum.",
  cta1:"WhatsApp'tan yaz",cta2:"Neler yapıyorum",
  g1t:"Hızlı teslim",g1p:"Net plan, net tarih",g2t:"Mobil uyumlu",g2p:"Her ekranda kusursuz",g3t:"Çift dil",g3p:"Türkçe ve İngilizce",g4t:"Sana özel",g4p:"Şablon değil, tasarım",
  e1:"Hizmetler",h2a:"Sitenden müşteri kazan.",l1:"Fikrini anlat, gerisini ben kurayım. Teknik bilgiye ihtiyacın yok.",
  sv:[["Kurumsal web sitesi","İşletmen için profesyonel, güven veren ve Google'da bulunabilen bir vitrin."],["Rezervasyon ve talep siteleri","Müşterin siteden fiyat görsün, rezervasyon yapsın, sana WhatsApp'tan ulaşsın."],["Tanıtım ve reklam sayfası","Reklamlarına özel, tek sayfalık, dikkat çeken ve dönüşüm odaklı sayfalar."],["Yenileme ve bakım","Eski sitenin yüzünü yenile, hızlandır, güncel tut. Sorun çıkarsa yanındayım."]],
  e4:"Projeler",h2e:"Hazırladığım siteler.",l5:"Farklı sektörler için hazırladığım örnek siteler. Her biri telefonda ve bilgisayarda kusursuz çalışır.",pnote:"Çalışan örnek siteler: bir karta dokun, siteyi aç ve dene.",cp:"Canlı demo",op:"Siteyi aç",
- n6:"Fiyatlar",e6:"Fiyatlar",h2f:"Net fiyat, sürpriz yok.",l6:"Üç paket, tek hedef: sitenden müşteri kazanman. İhtiyacına göre birlikte netleştiririz.",
- plans:[["Başlangıç","Tek sayfalık tanıtım veya kartvizit sitesi","8.000",["1 sayfa, mobil uyumlu tasarım","WhatsApp ve arama butonları","İletişim bilgileri ve harita bağlantısı","Yayına alma","1 düzeltme turu"],false],
-  ["İşletme","Küçük ve orta işletmeler için kurumsal site","15.000",["5-6 sayfa, sana özel tasarım","Türkçe ve İngilizce dil seçeneği","İletişim / teklif formu","Temel SEO ve hız ayarları","Yayına alma, 2 düzeltme turu"],true],
-  ["Premium","Rezervasyon, talep veya özel işleyişli site","28.000",["8-10 sayfa, özel tasarım ve animasyon","Rezervasyon veya fiyat teklif sistemi","Çoklu dil ve fiyat gösterimi","Yönetim kolaylığı için düzenleme paneli","Yayın sonrası 1 ay destek"],false]],
- pfrom:"başlangıç fiyatı",pbest:"En çok tercih edilen",pask:"Teklif iste",
- pfoot:"Fiyatlar başlangıç fiyatıdır; sayfa sayısına ve istediğin özelliklere göre değişebilir. Alan adı (yıllık, genelde birkaç yüz lira) ayrıdır. Önce konuşuruz, net teklifi yazılı veririm.",
  e7:"Sık sorulanlar",h2g:"Aklındaki sorular.",
- faq:[["Site ne kadar sürede hazır olur?","Tek sayfalık siteler genelde birkaç gün, kurumsal siteler yaklaşık 1-2 hafta sürer. Metin ve görselleri ne kadar hızlı gönderirsen süre o kadar kısalır. Başlamadan önce net bir tarih veririm."],["Benden ne istiyorsun?","İşletmenin adı, kısa bir tanıtım metni, iletişim bilgileri ve varsa logo ile fotoğraflar. Elinde yoksa metin düzenlemesinde yardımcı olurum."],["Alan adı ve barındırma nasıl olacak?","Alan adı (örneğin senin-isletmen.com) her yıl yenilenen küçük bir ücrettir ve senin adına alınır; site senin olur. Barındırmayı ayarlamayı ben yaparım."],["Telefonda düzgün çalışacak mı?","Evet. Her siteyi telefonda, tablette ve bilgisayarda test ederim. Müşterilerin çoğu seni telefondan arayacağı için önce telefonu düşünerek tasarlarım."],["Yaptırdıktan sonra değişiklik isteyebilir miyim?","Paketteki düzeltme turları fiyata dahildir. Sonrasında küçük güncellemeler için uygun fiyata destek veririm; telefon numarası, fiyat ya da yazı değişikliği gibi işler hızlı yapılır."],["Ödeme nasıl yapılıyor?","Genelde işe başlarken yarısı, site teslim edilirken kalanı ödenir. Her şey başlamadan önce yazılı olarak netleşir."],["Neden seni seçmeliyim?","Sitenle birebir ben ilgilenirim, aracı yoktur. Yukarıdaki örnek siteleri açıp denersen nasıl çalıştığımı kendin görebilirsin. Memnun kalmazsan düzeltene kadar çalışırım."]],
+ faq:[["Site ne kadar sürede hazır olur?","Tek sayfalık siteler genelde birkaç gün, kurumsal siteler yaklaşık 1-2 hafta sürer. Metin ve görselleri ne kadar hızlı gönderirsen süre o kadar kısalır. Başlamadan önce net bir tarih veririm."],["Benden ne istiyorsun?","İşletmenin adı, kısa bir tanıtım metni, iletişim bilgileri ve varsa logo ile fotoğraflar. Elinde yoksa metin düzenlemesinde yardımcı olurum."],["Alan adı ve barındırma nasıl olacak?","Alan adı (örneğin senin-isletmen.com) her yıl yenilenen küçük bir ücrettir ve senin adına alınır; site senin olur. Barındırmayı ayarlamayı ben yaparım."],["Telefonda düzgün çalışacak mı?","Evet. Her siteyi telefonda, tablette ve bilgisayarda test ederim. Müşterilerin çoğu seni telefondan arayacağı için önce telefonu düşünerek tasarlarım."],["Yaptırdıktan sonra değişiklik isteyebilir miyim?","Teklifte yazan düzeltme turları fiyata dahildir. Sonrasında küçük güncellemeler için uygun fiyata destek veririm; telefon numarası, fiyat ya da yazı değişikliği gibi işler hızlı yapılır."],["Ödeme nasıl yapılıyor?","Genelde işe başlarken yarısı, site teslim edilirken kalanı ödenir. Her şey başlamadan önce yazılı olarak netleşir."],["Neden seni seçmeliyim?","Sitenle birebir ben ilgilenirim, aracı yoktur. Yukarıdaki örnek siteleri açıp denersen nasıl çalıştığımı kendin görebilirsin. Memnun kalmazsan düzeltene kadar çalışırım."]],
  fn:"Adın",fnp:"Adın soyadın",fp:"Telefon (isteğe bağlı)",fpp:"05xx xxx xx xx",fs:"Konu",fm:"Mesajın",fmp:"Nasıl bir siteye ihtiyacın var?",fgo:"WhatsApp'ta gönder",fhint:"Gönder'e basınca WhatsApp açılır ve mesajın hazır yazılı gelir. Sadece gönder tuşuna basman yeter.",ffall:"WhatsApp açılmadıysa:",flink:"buraya dokun",fcopy:"Mesajı kopyala",ferr1:"Lütfen adını yaz.",ferr2:"Lütfen kısa bir mesaj yaz.",fcopied:"Kopyalandı ✓",
- fopts:["Hangi paket? (emin değilim)","Başlangıç (tek sayfa)","İşletme (kurumsal site)","Premium (rezervasyon / özel)","Başka bir şey"],
+ fopts:["Henüz emin değilim","Tek sayfalık tanıtım sitesi","Kurumsal web sitesi","Rezervasyon / talep sitesi","Site yenileme","Başka bir şey"],
  msg:["Merhaba, ben {n}.","Konu: {s}","Mesaj: {m}","Telefon: {p}"],
  e2:"Süreç",h2b:"Üç adımda siten yayında.",
  s1t:"Anlat",s1p:"WhatsApp'tan işini ve ne istediğini kısaca yaz.",s2t:"Tasarla",s2p:"Net fiyat ve plan paylaşırım, taslağı birlikte şekillendiririz.",s3t:"Yayına al",s3p:"Siten yayında. Sonrasında da destek vermeye devam ederim.",
  st1:"Ulaşılabilir",st2:"Mobil uyumlu",st3:"Dil: TR / EN",st4:"Tek muhatap",
  e3:"Hakkımda",h2c:"Senin işini kendi işim gibi görürüm.",l3:"Web sitesi sadece bir tasarım değil, müşteri getiren bir araçtır. Siteni bu gözle yapıyorum.",t1:"Dürüst ve net iletişim",t2:"Zamanında teslim",t3:"Tavsiye üzerine büyüyen bir iş",
  h2d:"Siteni birlikte kuralım.",l4:"Bir mesaj uzağındayım. Soru sormak ücretsiz.",share:"Bu sayfayı paylaş",call:"Ara",cnum:"Numarayı kopyala",ncop:"Numara kopyalandı",inapp:"WhatsApp açılmazsa sağ üstteki üç nokta menüsünden 'Tarayıcıda aç' de ya da aşağıdan numarayı kopyala.",copied:"Bağlantı kopyalandı"},
-en:{n1:"Services",n5:"Projects",n2:"Process",n3:"About",n4:"Contact",pill:"Web design · İzmir",
+en:{w1:"It starts as an empty grid.",w1p:"Your idea and a blank page. That's all we need to begin.",w2:"I build it piece by piece.",w2p:"Page by page, detail by detail. You watch it take shape.",w3:"However you want it.",w3p:"Colors, shapes, mood. Say the word and the whole thing changes.",ws1:"Natural",ws2:"Bold",ws3:"Neon",w4:"Then the whole world can see it.",w4p:"From you to every phone, day and night.",wsk:"Skip to services",n1:"Services",n5:"Projects",n2:"Process",n3:"About",n4:"Contact",pill:"Web design · İzmir",
  h1:"A *website* worthy of your business.",sub:"Help customers find you online, trust you and reach you. I build fast, clean sites that work perfectly on phones.",
  cta1:"Message on WhatsApp",cta2:"What I do",
  g1t:"Fast delivery",g1p:"Clear plan, clear date",g2t:"Mobile friendly",g2p:"Flawless on every screen",g3t:"Two languages",g3p:"Turkish and English",g4t:"Made for you",g4p:"Design, not a template",
  e1:"Services",h2a:"Win customers with your site.",l1:"Tell me your idea and I'll build it. No technical knowledge needed.",
  sv:[["Business website","A professional, trustworthy storefront for your business that can be found on Google."],["Booking and request sites","Let customers see prices, make a booking and reach you on WhatsApp."],["Promo and ad pages","One-page sites made for your ads: eye-catching and focused on conversions."],["Redesign and care","Refresh your old site, make it faster and keep it up to date. I'm here if anything breaks."]],
  e4:"Projects",h2e:"Sites I've built.",l5:"Sample sites I prepared for different industries. Each one works perfectly on phone and desktop.",pnote:"Working sample sites: tap a card, open the site and try it.",cp:"Live demo",op:"Open site",
- n6:"Pricing",e6:"Pricing",h2f:"Clear prices, no surprises.",l6:"Three packages with one goal: winning you customers. We fine-tune the details together.",
- plans:[["Starter","One-page promo or business-card site","8,000",["1 page, mobile-friendly design","WhatsApp and call buttons","Contact details and map link","Going live","1 round of changes"],false],
-  ["Business","Company site for small and mid-size businesses","15,000",["5-6 pages, custom design","Turkish and English language option","Contact / quote form","Basic SEO and speed tuning","Going live, 2 rounds of changes"],true],
-  ["Premium","Booking, request or custom-workflow site","28,000",["8-10 pages, custom design and animation","Booking or quote-request system","Multi-language and price display","An easy-to-edit setup for you","1 month of support after launch"],false]],
- pfrom:"starting price",pbest:"Most popular",pask:"Get a quote",
- pfoot:"Prices are starting prices in TL and can change with the number of pages and the features you want. The domain name (yearly, usually a few hundred lira) is separate. We talk first, then I send you a clear written quote.",
  e7:"FAQ",h2g:"Questions you may have.",
- faq:[["How long until my site is ready?","One-page sites usually take a few days and business sites about 1-2 weeks. The faster you send text and images, the shorter it gets. I give you a clear date before we start."],["What do you need from me?","Your business name, a short description, contact details, and your logo and photos if you have them. If you don't have text yet, I'll help you write it."],["What about the domain name and hosting?","The domain (for example your-business.com) is a small yearly fee, bought in your name, so the site is yours. I take care of setting up the hosting."],["Will it work properly on a phone?","Yes. I test every site on phone, tablet and computer. Most customers will reach you from a phone, so I design for the phone first."],["Can I ask for changes after the site is done?","The rounds of changes in your package are included. After that I offer fair-priced support; things like a new phone number, price or text are quick to do."],["How does payment work?","Usually half when we start and the rest when the site is delivered. Everything is agreed in writing before work begins."],["Why should I choose you?","You deal with me directly, with no middlemen. Open the sample sites above and try them to see how I work. If you're not happy, I keep working until it's right."]],
+ faq:[["How long until my site is ready?","One-page sites usually take a few days and business sites about 1-2 weeks. The faster you send text and images, the shorter it gets. I give you a clear date before we start."],["What do you need from me?","Your business name, a short description, contact details, and your logo and photos if you have them. If you don't have text yet, I'll help you write it."],["What about the domain name and hosting?","The domain (for example your-business.com) is a small yearly fee, bought in your name, so the site is yours. I take care of setting up the hosting."],["Will it work properly on a phone?","Yes. I test every site on phone, tablet and computer. Most customers will reach you from a phone, so I design for the phone first."],["Can I ask for changes after the site is done?","The rounds of changes in your quote are included. After that I offer fair-priced support; things like a new phone number, price or text are quick to do."],["How does payment work?","Usually half when we start and the rest when the site is delivered. Everything is agreed in writing before work begins."],["Why should I choose you?","You deal with me directly, with no middlemen. Open the sample sites above and try them to see how I work. If you're not happy, I keep working until it's right."]],
  fn:"Your name",fnp:"Full name",fp:"Phone (optional)",fpp:"+90 5xx xxx xx xx",fs:"Topic",fm:"Your message",fmp:"What kind of site do you need?",fgo:"Send on WhatsApp",fhint:"When you press send, WhatsApp opens with your message already written. You only have to tap its send button.",ffall:"If WhatsApp didn't open:",flink:"tap here",fcopy:"Copy message",ferr1:"Please enter your name.",ferr2:"Please write a short message.",fcopied:"Copied ✓",
- fopts:["Which package? (not sure)","Starter (one page)","Business (company site)","Premium (booking / custom)","Something else"],
+ fopts:["Not sure yet","One-page promo site","Business website","Booking / request site","Redesign","Something else"],
  msg:["Hello, I'm {n}.","Topic: {s}","Message: {m}","Phone: {p}"],
  e2:"Process",h2b:"Your site live in three steps.",
  s1t:"Tell me",s1p:"Message me on WhatsApp about your business and what you want.",s2t:"Design",s2p:"I share a clear price and plan, and we shape the draft together.",s3t:"Go live",s3p:"Your site is online, and I keep supporting you afterwards.",
@@ -397,13 +400,13 @@ const PJ=[["restaurant","Mavi Liman","restoran",{tr:"Güneşi kaydırarak batır
 ["barber","Usta Makas","berber",{tr:"Fişini kendin kur, saatini seç: Bornova berberi için brütalist randevu sitesi.",en:"Build your own cut and receipt, then book: a brutalist barber site."}],
 ["realestate","Körfez Emlak","emlak",{tr:"Haritadan İzmir ilanı ara, karşılaştır, favorile, kredi taksitini hesapla.",en:"Map-first İzmir property search with compare, favourites and a mortgage calculator."}],
 ["hotel","Taş Konak","otel",{tr:"Çeşme'de taş bir konakta yatay gezinti: kapılar, gün ışığı, rezervasyon.",en:"A horizontal walk through a Çeşme stone hotel, with day-long light."}]];
-function projects(){const t=T[L],c=$("#scroller");c.textContent="";PJ.forEach(p=>{const d=document.createElement("a");d.className="proj";d.href="projects/"+p[2]+"/index.html";d.innerHTML=`<div class="shot"><div class="win"><i><b></b><b></b><b></b></i><img loading="lazy" decoding="async" width="960" height="600" alt=""></div><div class="ph"><img loading="lazy" decoding="async" width="390" height="844" alt=""></div></div><div class="pm"><h3></h3><span class="tag"></span></div><p></p><span class="open"></span>`;const im=d.querySelectorAll("img");im[0].src="img/"+p[0]+"-d.webp";im[1].src="img/"+p[0]+"-m.webp";im[0].alt=p[1]+" desktop";im[1].alt=p[1]+" phone";d.querySelector("h3").textContent=p[1];d.querySelector(".tag").textContent=t.cp;d.querySelector("p").textContent=p[3][L];d.querySelector(".open").textContent=t.op+" →";c.appendChild(d)})}
+const LQ={"restaurant-d":"UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoUAAwAPt0+s1SooiWjmAEQG4loAJ0ygAo+s3IV2MRaqwAA/urtitGIg0iH21CLpbfGOR5DfNz2pWMGMojETn3zW8Vtkdv3eyy4892pC+imxxxtD/Dt5t/dKP79ViC1/8kuAAAA","restaurant-m":"UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoJABQAPt1epkyopSOiMAgBEBuJagCdACHNBVduMs0zVgAA/ll/Z7lNd7804uUScBVdeC+uY2utfM3fx1/lt0nFkiw7vbXHWGzEAmtu/zfUtqk0KZGnDuZ2cmhmlu+qWAAAAA==","clinic-d":"UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoUAAwAPt1apkyopSOiMAgBEBuJZQAAUz5Ftp8r4EKAAP7yYAczb8nYkKHuZhINCSBfw71Vb1D4ViEm2GEsBEgAAAA=","clinic-m":"UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoJABQAPt1cp0yopSOiMAgBEBuJZQDCgCFlPlJS0ndMAAD+6C9ist5et+dhMrTeEZ5hsaZ4t+vhX444FY1MOMOLDrckAA==","barber-d":"UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoUAAwAPt1cpkyopSOiMAgBEBuJZQCw7B0lqFUwHy/oAAD+0PPbdRZrG1KTuIVVFxNuxXMESC4QcfdvEPsYbzlQScULEj6hOj/HdIrNSBoiWOvIInHk5psKTCwv7zqgAAA=","barber-m":"UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoJABQAPt1cpkyopSOiMAgBEBuJZQCw7CFkoTwtNOEU4AD+2tYDxkkQTdfVrIDVcG4rSuzxbkP6ZhG05v6lQu2QQiR04VYs9+kldp9yN1QJmpsfQI+vZb1KeCRuMjAAAAA=","realestate-d":"UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoUAAwAPt1epkyopSOiMAgBEBuJZwAAW8ZeXfKfXAAA/u1Ow7e1Zj4veID6qpfth+rcITuS1ZmE4y5VO0KqfHS2mhQAAA==","realestate-m":"UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoJABQAPt1cpkyopSOiMAgBEBuJZwDKABufxshgVkAA/u2DBNPnMB6brDYLwK+njxwWqBimnrwEuq0qdrTiiZxYq4InmVR/gAA=","hotel-d":"UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoUAAwAPt1apkyopSOiMAgBEBuJYwCo9B6RbZvld4HgAP7v1418/rhcSM1Malm6BXrA/3uUS9b1zXA96t/LeXRa2U4J4s2OUTHsAAAA","hotel-m":"UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoJABQAPt1cpkyopSOiMAgBEBuJZQCnFCPwKgfaL6AA/u3VyDc8ipYID1DUbEZpAyCCZRf346Y3LHSiB2fpQtjVOZC5L0AA"};
+function projects(){const t=T[L],c=$("#scroller");c.textContent="";PJ.forEach(p=>{const d=document.createElement("a");d.className="proj";d.href="projects/"+p[2]+"/index.html";d.innerHTML=`<div class="shot"><div class="win"><i><b></b><b></b><b></b></i><img loading="eager" fetchpriority="low" decoding="async" width="960" height="600" alt=""></div><div class="ph"><img loading="eager" fetchpriority="low" decoding="async" width="390" height="844" alt=""></div></div><div class="pm"><h3></h3><span class="tag"></span></div><p></p><span class="open"></span>`;const im=d.querySelectorAll("img");["-d","-m"].forEach((k,i)=>{im[i].style.background="center/cover url(data:image/webp;base64,"+LQ[p[0]+k]+")";im[i].src="img/"+p[0]+k+".webp"});im[0].alt=p[1]+" desktop";im[1].alt=p[1]+" phone";d.querySelector("h3").textContent=p[1];d.querySelector(".tag").textContent=t.cp;d.querySelector("p").textContent=p[3][L];d.querySelector(".open").textContent=t.op+" →";c.appendChild(d)})}
 function slide(n){const c=$("#scroller"),w=c.querySelector(".proj");c.scrollBy({left:n*(w.offsetWidth+20),behavior:"smooth"})}
 function padS(){const c=$("#scroller"),x=c.parentElement.getBoundingClientRect().left;c.style.margin="0 -"+x+"px";c.style.paddingInline=x+"px";c.style.scrollPaddingInline=x+"px"}addEventListener("resize",padS);
 $("#pprev").onclick=()=>slide(-1);$("#pnext").onclick=()=>slide(1);
 const WA_NUM="905434271533";
 const waUrl=t=>"https://wa.me/"+WA_NUM+(t?"?text="+encodeURIComponent(t):"");
-function plans(){const t=T[L],c=$("#plans");c.textContent="";t.plans.forEach((p,i)=>{const d=document.createElement("div");d.className="plan rv"+(p[4]?" hot":"");d.style.setProperty("--d",i*.08+"s");d.innerHTML=(p[4]?'<span class="badge"></span>':"")+'<h3></h3><p class="for"></p><div class="price"><span></span><small></small></div><ul></ul><a class="btn p"></a>';if(p[4])d.querySelector(".badge").textContent=t.pbest;d.querySelector("h3").textContent=p[0];d.querySelector(".for").textContent=p[1];d.querySelector(".price span").textContent=p[2]+" TL";d.querySelector(".price small").textContent=t.pfrom;const u=d.querySelector("ul");p[3].forEach(x=>{const li=document.createElement("li");li.textContent=x;u.appendChild(li)});const a=d.querySelector("a");a.textContent=t.pask;a.href=waUrl((L==="tr"?"Merhaba, ":"Hello, ")+p[0]+(L==="tr"?" paketi hakkında bilgi almak istiyorum.":" package, I'd like some info."));c.appendChild(d);io.observe(d)})}
 function faq(){const t=T[L],c=$("#faqList");c.textContent="";t.faq.forEach(q=>{const d=document.createElement("details"),s=document.createElement("summary"),a=document.createElement("div");s.textContent=q[0];a.className="ans";a.textContent=q[1];d.appendChild(s);d.appendChild(a);c.appendChild(d)})}
 function selOpts(){const t=T[L],sel=$("#cf-pack"),cur=sel.selectedIndex;sel.textContent="";t.fopts.forEach((o,i)=>{const e=document.createElement("option");e.value=i;e.textContent=o;sel.appendChild(e)});sel.selectedIndex=cur>0?cur:0;$("#cf-link").textContent=t.flink;$$("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]||"")}
 function cfMsg(){const t=T[L],g=i=>$(i).value.trim(),n=g("#cf-name"),m=g("#cf-msg"),p=g("#cf-phone"),si=$("#cf-pack").selectedIndex,sv=si>0?t.fopts[si]:"";const lines=[t.msg[0].replace("{n}",n)];if(sv)lines.push(t.msg[1].replace("{s}",sv));lines.push(t.msg[2].replace("{m}",m));if(p)lines.push(t.msg[3].replace("{p}",p));return lines.join("\n")}
@@ -411,7 +414,7 @@ $("#cf").addEventListener("submit",e=>{e.preventDefault();const t=T[L],err=$("#c
 $("#cnum").onclick=async()=>{const b=$("#cnum"),old=b.textContent;try{await navigator.clipboard.writeText("+905434271533")}catch(e){const r=document.createRange();r.selectNodeContents($("#telA"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}b.textContent=T[L].ncop;setTimeout(()=>b.textContent=old,2000)};
 {const ua=navigator.userAgent||"";if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\/|MicroMessenger|Twitter/i.test(ua)){const n=$("#inapp");$("#inapp-t").textContent=T[L].inapp;n.classList.add("on");$("#inapp-x").onclick=()=>n.classList.remove("on")}}
 $("#cf-copy").onclick=async()=>{const b=$("#cf-copy"),old=b.textContent;try{await navigator.clipboard.writeText(cfMsg())}catch(e){}b.textContent=T[L].fcopied;setTimeout(()=>b.textContent=old,2000)};
-function apply(){const t=T[L];$("#inapp-t").textContent=t.inapp;document.documentElement.lang=L;$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});headline(t);rows(t);projects();plans();faq();selOpts();$("#lang").textContent=L==="tr"?"EN":"TR"}
+function apply(){const t=T[L];$("#inapp-t").textContent=t.inapp;document.documentElement.lang=L;$$("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});headline(t);rows(t);projects();faq();selOpts();$("#lang").textContent=L==="tr"?"EN":"TR"}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 $$(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const to=+e.target.dataset.to,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
@@ -426,6 +429,212 @@ $("#theme").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="d
 new IntersectionObserver(e=>{a=!e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{b=e[0].isIntersecting;up()},{threshold:.25}).observe(end)}
 $("#yr").textContent=new Date().getFullYear();
 apply();padS();
+</script>
+<script>
+/* 3D planet: tiles are placed on a sphere, restyled by scroll, then unrolled into the flat page grid */
+(function(){
+const sec=document.getElementById("world"),cv=document.getElementById("gl"),steps=[...sec.querySelectorAll(".wstep")],skip=sec.querySelector(".wskip"),nav=document.querySelector("nav");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const gl=cv.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:"high-performance"});
+if(!gl){sec.classList.add("nogl");return}
+const PI=Math.PI,NX=72,NY=36,H=PI/NX;
+const COMMON=`#version 300 es
+precision highp float;
+uniform mat3 uRot;uniform vec2 uRes,uCen;uniform float uR,uU;
+vec3 roll(float lon,float lat,float r){float c=max(1.-uU,.0002);float a=lon*c,b=lat*c;
+ vec3 n=vec3(sin(a)*cos(b),sin(b),cos(a)*cos(b));
+ return vec3(n.x/c,n.y/c,(n.z-1.)/c+1.)+n*(r-1.);}
+vec4 proj(vec3 p){p=uRot*p;p.z-=uU;vec3 v=p*uR;float w=1.-p.z/4.6;
+ return vec4((v.xy+uCen*w)/(uRes*.5),-p.z*.16*w,w);}
+`;
+const VT=COMMON+`
+layout(location=0) in vec2 aCell;layout(location=1) in vec2 aLoc;layout(location=2) in vec2 aDep;layout(location=3) in vec2 aRnd;
+uniform float uB,uA,uN,uC;uniform sampler2D tTopo,tSea,tText;
+out vec2 vLL;out vec3 vW;out float vSide;out float vLand;
+void main(){
+ vec3 cd=uRot*vec3(sin(aCell.x)*cos(aCell.y),sin(aCell.y),cos(aCell.x)*cos(aCell.y));
+ float k=cd.x*.85-cd.y*.4+aRnd.x*.08;
+ float a=clamp((uA*3.-1.45-k)/.3,0.,1.),n=clamp((uN*3.-1.45-k)/.3,0.,1.),c=clamp((uC*3.-1.45-k)/.3,0.,1.);
+ float ed=a*(1.-n),ne=n*(1.-c);vW=vec3(ed,ne,a*(1.-a)+n*(1.-n)+c*(1.-c));
+ float ord=clamp(aRnd.x*.45+(.5-aCell.y/3.1416)*.55,0.,1.);
+ float b=clamp((uB*1.45-ord)/.45,0.,1.);b=1.-pow(1.-b,3.);float e=1.-b;
+ vec2 uv=vec2(aCell.x/6.2831853+.5,.5-aCell.y/3.1415927);
+ float land=1.-smoothstep(.4,.6,textureLod(tSea,uv,2.5).r),ht=textureLod(tTopo,uv,2.5).r;vLand=land;
+ float h=ed*land*(.02+ht*.07)+ne*land*.012;
+ float fl=1.-smoothstep(.02,.12,max(textureLod(tText,vec2(uv.x,.5-aCell.y/1.5707963),5.).g,textureLod(tText,vec2(uv.x,.5-aCell.y/1.5707963),6.).g))*step(abs(aCell.y),.78);h*=fl;
+ float s=smoothstep(1.,.55,e)*(1.-.1*smoothstep(0.,.3,e))*(1.-(.06*ed+.07*ne*(1.-land))*fl);
+ float r=1.+h+e*(.25+aRnd.y*.7)+.55*vW.z*.4-aDep.x*(.05+h)*(1.-uU);
+ vec2 ll=aCell+aLoc*${H.toFixed(7)}*s;
+ vLL=ll;vSide=aDep.y;
+ gl_Position=proj(roll(ll.x,ll.y,r));
+}`;
+const FT=COMMON+`
+in vec2 vLL;in vec3 vW;in float vSide;in float vLand;out vec4 o;
+uniform sampler2D tDay,tNight,tTopo,tSea,tCloud,tText;uniform float uTx;uniform vec3 uSun;uniform float uT,uFade,uLights;
+void main(){
+ vec2 uv=vec2(vLL.x/6.2831853+.5,.5-vLL.y/3.1415927);
+ vec3 N0=vec3(sin(vLL.x)*cos(vLL.y),sin(vLL.y),cos(vLL.x)*cos(vLL.y));
+ vec3 E=vec3(cos(vLL.x),0.,-sin(vLL.x)),U=cross(N0,E);
+ vec2 px=vec2(1./1024.,1./512.);
+ float hx=texture(tTopo,uv+vec2(px.x,0)).r-texture(tTopo,uv-vec2(px.x,0)).r,hy=texture(tTopo,uv-vec2(0,px.y)).r-texture(tTopo,uv+vec2(0,px.y)).r;
+ float real=1.-clamp(vW.x+vW.y,0.,1.);
+ vec3 Nb=normalize(N0-(E*hx+U*hy)*2.6*real);
+ vec3 N=normalize(mix(uRot*Nb,vec3(0,0,1),uU)),Ng=normalize(mix(uRot*N0,vec3(0,0,1),uU));
+ vec3 V=vec3(0,0,1);
+ float d=dot(N,uSun),dg=dot(Ng,uSun),day=smoothstep(-.12,.35,dg);
+ float sea=smoothstep(.35,.65,texture(tSea,uv).r);
+ float fr=pow(1.-clamp(Ng.z,0.,1.),3.);
+ // natural
+ vec3 c=texture(tDay,uv).rgb;c=mix(c,c*c*1.15+c*.35,.6);c=mix(c*1.12,mix(c,vec3(.02,.09,.2),.25)*1.1,sea);
+ float cl=texture(tCloud,uv+vec2(uT*.0012,0.)).r,cs=texture(tCloud,uv+vec2(uT*.0012+.003,-.002)).r;
+ float dif=max(d,0.);
+ vec3 nat=c*(dif*1.25+.045)*(1.-cs*.35*day);
+ vec3 Hh=normalize(uSun+V);nat+=sea*vec3(1.,.9,.72)*pow(max(dot(Ng,Hh),0.),38.)*.26*day;
+ nat=mix(nat,vec3(1.)*(max(dg,0.)*1.08+.03),cl*.6);
+ float li=texture(tNight,uv).r;li=smoothstep(.13,.6,li);
+ nat+=vec3(1.,.72,.36)*li*(1.+li*1.6)*1.5*smoothstep(.12,-.12,dg)*uLights*(1.-cl*.55);
+ nat+=(c*vec3(.35,.5,.95)*.42+vec3(.012,.02,.045))*(1.-day)*uLights;
+ nat+=vec3(.25,.52,1.)*fr*(.12+day*.95)*(1.-uU);
+ // bold
+ float wrap=clamp(dg*.55+.55,0.,1.);
+ vec3 ed=mix(vec3(.953,.941,.91),vec3(.93,.265,.09),vLand)*(.22+.86*wrap);
+ // neon
+ vec3 ne=mix(vec3(.055,.06,.19),mix(vec3(.02,.56,.55),vec3(.5,.24,.9),clamp(.5+vLL.x*.32+vLL.y*.5,0.,1.)),vLand*.92)*(.5+.6*wrap);
+ ne+=vec3(.35,.4,1.)*fr*.9;
+ vec3 col=nat*real+ed*vW.x+ne*vW.y;
+ vec3 tm=vSide<.5?texture(tText,vec2(uv.x,.5-vLL.y/1.5707963)).rgb*step(abs(vLL.y),.78)*uTx:vec3(0.);
+ col=mix(col,mix(vec3(1.,.985,.95),vec3(.06),vW.x),tm.r);
+ if(vSide>.5)col*=mix(.42,.62,vW.x);
+ if(!gl_FrontFacing&&vSide<.5)col=mix(vec3(.03,.035,.06),vec3(.2,.19,.18),vW.x);
+ col+=vec3(1.,.36,.16)*vW.z*1.1;
+ o=vec4(clamp(col,0.,1.)*uFade,uFade);
+}`;
+const VL=COMMON+`
+layout(location=0) in vec3 aP;uniform float uWr;out float vA;
+void main(){vec3 p=roll(aP.x,aP.y,uWr);float z=(uRot*vec3(sin(aP.x)*cos(aP.y),sin(aP.y),cos(aP.x)*cos(aP.y))).z;
+ vA=mix(mix(.16,1.,smoothstep(-.15,.25,z))*(1.-aP.z*.88),1.,uU);gl_Position=proj(p);}`;
+const FL=COMMON+`in float vA;out vec4 o;uniform vec4 uCol;void main(){float a=uCol.a*vA;o=vec4(uCol.rgb*a,a);}`;
+const VG=COMMON+`
+layout(location=0) in vec2 aCell;layout(location=1) in vec2 aLoc;layout(location=2) in vec2 aDep;out vec2 vLL;out float vZ;
+void main(){vLL=aCell+aLoc*${H.toFixed(7)};vec3 n=uRot*vec3(sin(vLL.x)*cos(vLL.y),sin(vLL.y),cos(vLL.x)*cos(vLL.y));vZ=n.z;
+ gl_Position=aDep.y>.5?vec4(2.,2.,2.,1.):proj(roll(vLL.x,vLL.y,1.004));}`;
+const FG=COMMON+`in vec2 vLL;in float vZ;out vec4 o;uniform sampler2D tText;uniform vec3 uInk;uniform float uA;
+void main(){vec2 m=texture(tText,vec2(vLL.x/6.2831853+.5,.5-vLL.y/1.5707963)).rg*step(abs(vLL.y),.78);
+ float f=smoothstep(.0,.25,vZ);float t=m.r*f*uA;o=vec4(uInk*t,t);}`;
+const VB=`#version 300 es
+void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,.9999,1.);}`;
+const FB=COMMON+`out vec4 o;uniform float uDark,uAtm,uPx,uT;uniform vec3 uHalo,uSun;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){vec2 f=gl_FragCoord.xy/uPx,q=f-uRes*.5-uCen;float d=length(q)/uR;
+ vec3 c=mix(vec3(.027,.031,.047),vec3(.045,.055,.095),exp(-d*.9));
+ vec2 g=f/26.,id=floor(g),w=fract(g)-.5;float h=hs(id);
+ if(h>.86){vec2 of=(vec2(hs(id+7.1),hs(id+3.7))-.5)*.7;float sz=.022+.03*hs(id+1.3);
+  c+=vec3(.9,.93,1.)*smoothstep(sz,sz*.25,length(w-of))*(.35+.65*hs(id+5.))*(.8+.2*sin(uT*1.3+h*90.));}
+ float side=.38+.62*clamp(dot(normalize(vec3(q/max(d*uR,1.),.25)),uSun)*.7+.5,0.,1.);
+ float hal=(exp(-max(d-.985,0.)*15.)*.75+exp(-max(d-.98,0.)*4.2)*.26)*uAtm*side;
+ c+=uHalo*hal;c+=(hs(f)-.5)*.008;
+ o=vec4(clamp(c,0.,1.)*uDark,uDark);}`;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+ const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+let P,L3,B,G,tTx=null,vT,vL,vB,nI,nL,tex=[],ready=0;
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+function build(){
+ P=prog(VT,FT);L3=prog(VL,FL);B=prog(VB,FB);G=prog(VG,FG);
+ const v=[],ix=[];let k=0;sd=7;
+ for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const lo=-PI+(x+.5)*2*H,la=-PI/2+(y+.5)*2*H,r=rnd(),q=rnd(),pt=(a,b,d,s)=>{v.push(lo,la,a,b,d,s,r,q);return k++};
+  const g=[];for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)g.push(pt(i,j,0,0));
+  for(let j=0;j<2;j++)for(let i=0;i<2;i++){const a=g[j*3+i],b=g[j*3+i+1],c=g[j*3+i+3],d=g[j*3+i+4];ix.push(a,b,d,a,d,c)}
+  for(const e of[[-1,-1,1,0],[1,-1,0,1],[1,1,-1,0],[-1,1,0,-1]]){const t=[];for(let i=0;i<3;i++){const a=e[0]+e[2]*i,b=e[1]+e[3]*i;t.push(pt(a,b,0,1),pt(a,b,1,1))}
+   for(let i=0;i<2;i++){const a=t[i*2],b=t[i*2+1],c=t[i*2+2],d=t[i*2+3];ix.push(a,b,d,a,d,c)}}}
+ vT=gl.createVertexArray();gl.bindVertexArray(vT);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+ for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,2,gl.FLOAT,false,32,i*8)}
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);nI=ix.length;
+ const l=[];for(let x=0;x<=NX;x++){const a=-PI+x*2*H,m=x%3?1:0;for(let j=0;j<NY;j++)l.push(a,-PI/2+j*2*H,m,a,-PI/2+(j+1)*2*H,m)}
+ for(let y=0;y<=NY;y++){const a=-PI/2+y*2*H,m=y%3?1:0;for(let j=0;j<NX;j++)l.push(-PI+j*2*H,a,m,-PI+(j+1)*2*H,a,m)}
+ vL=gl.createVertexArray();gl.bindVertexArray(vL);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(l),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);nL=l.length/3;
+ vB=gl.createVertexArray();gl.bindVertexArray(null);
+ tex=["day","night","topo","sea","clouds"].map((n,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(i==0?[40,80,130,255]:i==3?[255,255,255,255]:[0,0,0,255]));return t});
+}
+/* sentences are drawn once to a map that wraps the planet: red = letters, green = soft halo */
+const SL=[-4.2386,-2.6678,-1.097,.4738],K=4096/(2*PI);
+function text(){
+ const c=document.createElement("canvas");c.width=4096;c.height=1024;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,4096,1024);x.globalCompositeOperation="lighter";x.textAlign="center";x.textBaseline="alphabetic";
+ const wrap=(s,w)=>{const o=[];let l="";for(const k of s.split(" ")){const n=l?l+" "+k:k;if(l&&x.measureText(n).width>w){o.push(l);l=k}else l=n}o.push(l);return o};
+ const bal=(s,w)=>{const n=wrap(s,w).length;let b=w;while(b>200&&wrap(s,b-12).length===n)b-=12;return wrap(s,b)};
+ steps.forEach((e,i)=>{const HF='400 124px "Instrument Serif",Georgia,serif',PF='500 41px "Inter Tight",system-ui,sans-serif';
+  x.font=HF;const a=bal(e.querySelector("h2").textContent,770);x.font=PF;const b=bal(e.querySelector("p").textContent,760);
+  const tot=a.length*122+26+b.length*56,cx=((SL[i]+PI)/(2*PI)+1)%1*4096;let y=512-tot/2+96;const put=[];
+  a.forEach(l=>{put.push([l,y,HF]);y+=122});y+=-122+96-14;y+=26;b.forEach(l=>{put.push([l,y,PF]);y+=56});
+  for(const pass of[0,1])for(const[l,yy,f]of put)for(const wx of[-4096,0,4096]){if(Math.abs(cx+wx-2048)>2700)continue;x.save();x.font=f;const mid=yy-(f===HF?36:13);
+   x.translate(cx+wx,yy);x.scale(1/Math.cos((512-mid)/K),1);
+   if(pass===0){x.lineJoin="round";x.strokeStyle="rgba(0,255,0,.1)";const m=f===HF?130:96;for(let q=1;q<13;q++){x.lineWidth=m*q/12;x.strokeText(l,0,0)}}else{x.fillStyle="#f00";x.fillText(l,0,0)}x.restore()}});
+ if(!tTx)tTx=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tTx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ const z=gl.getExtension("EXT_texture_filter_anisotropic");if(z)gl.texParameterf(gl.TEXTURE_2D,z.TEXTURE_MAX_ANISOTROPY_EXT,8)}
+let started=false;const imgs=[];
+function up(i){const im=imgs[i];if(!im||!im.ok)return;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);
+ try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)}catch(e){return}
+ gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x&&i<2)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,4);ready++}
+function load(){if(started)return;started=true;["day","night","topo","sea","clouds"].forEach((n,i)=>{const im=new Image();imgs[i]=im;im.decoding="async";im.onload=()=>{im.ok=1;up(i)};im.src="img/earth-"+n+".webp"})}
+try{build();text()}catch(e){console.error(e);sec.classList.add("nogl");return}
+cv.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true});cv.addEventListener("webglcontextrestored",()=>{tTx=null;build();text();imgs.forEach((_,i)=>up(i));lost=false});
+if(document.fonts)Promise.all([document.fonts.load('124px "Instrument Serif"',"Aığşİ"),document.fonts.load('500 41px "Inter Tight"',"Aığşİ")]).then(text,()=>{});
+new MutationObserver(()=>setTimeout(text,0)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+let lost=false,W=0,Ht=0,dpr=1,q=1,vis=false,p=0,last=0,slow=0,raf=0;
+const st=cv.parentElement;
+function size(){W=st.clientWidth;Ht=st.clientHeight;dpr=Math.max(.75,Math.min(devicePixelRatio||1,W<860?2:1.75)*q);cv.width=Math.round(W*dpr);cv.height=Math.round(Ht*dpr)}
+new ResizeObserver(size).observe(st);size();
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+const FC=[[-.2,SL[0]-1.5],[-.01,SL[0]-.03],[.125,SL[0]+.03],[.25,SL[1]-.03],[.385,SL[1]+.03],[.475,SL[2]-.03],[.655,SL[2]+.03],[.75,SL[3]-.03],[.84,SL[3]+.02],[1,SL[3]+.02]];
+const face=x=>{let i=0;while(i<FC.length-2&&x>FC[i+1][0])i++;const a=FC[i],b=FC[i+1];return mix(a[1],b[1],Math.min(1,Math.max(0,(x-a[0])/(b[0]-a[0]))))};
+function frame(now){
+ raf=0;if(!vis||lost)return;raf=requestAnimationFrame(frame);
+ const dt=Math.min(.05,(now-last)/1000||.016);
+ if(now-last<200&&last){slow=slow*.95+(now-last)*.05;if(slow>27&&q>.5&&ready>4){q=Math.max(.5,q*.8);slow=16;size()}}last=now;
+ const r=sec.getBoundingClientRect(),tgt=Math.min(1,Math.max(-.2,-r.top/(r.height-Ht)));
+ p=still||Math.abs(tgt-p)>.3?tgt:p+(tgt-p)*(1-Math.exp(-dt*10));
+ draw(now/1000,dt)}
+function draw(t,dt){
+ const dk=ss(.12,.185,p)*(1-ss(.895,.945,p)),bl=ss(.1,.32,p)*1,U=ss(.835,.93,p),night=ss(.67,.76,p),A=ss(.49,.55,p),N=ss(.585,.645,p),C=ss(.665,.74,p),foc=ss(.64,.75,p);
+ const theme=document.documentElement.dataset.theme==="dark",wide=W>860||W/Ht>1.25,T=W>760?56:40;
+ const TL=.4738; // İzmir
+ let l=0;for(let i=-3;i<4;i++)l+=face(p+i*.007)/7;l+=still?0:Math.sin(t*.4)*.025*(1-ss(.8,.86,p));
+ let ta=mix(.07,.13,foc);const un=ss(.83,.9,p);l*=1-un;ta*=1-un;
+ const cl=Math.cos(l),sl=Math.sin(l),ct=Math.cos(ta),stt=Math.sin(ta);
+ // rows of Rx*Ry
+ const R=[[cl,0,-sl],[-stt*sl,ct,-stt*cl],[ct*sl,stt,ct*cl]],rot=new Float32Array([R[0][0],R[1][0],R[2][0],R[0][1],R[1][1],R[2][1],R[0][2],R[1][2],R[2][2]]);
+ const R0=Ht<520?Ht*.6:Math.min(Ht*.45,W*(W>860?.42:.68)),Re=T*NX/(2*PI);
+ let rad=R0*mix(.94,1,ss(0,.2,p))*mix(1,1.03,foc);rad=mix(rad,Re,U);
+ const x0=0,y0=wide?-Ht*.035:0;
+ const xe=-T/2+.5,ye=Ht/2-(Math.round(Ht/2/T)*T+.5);
+ const cx=mix(x0,xe,U),cy=mix(y0,ye,U);
+ const sun=norm([mix(-.55,-.86,night),mix(.45,.32,night),mix(.72,-.46,night)]);
+ const wE=A*(1-N),wN=N*(1-C),wR=1-wE-wN;
+ const hal=[.3*wR+1*wE+.35*wN,.56*wR+.4*wE+.4*wN,1*wR+.2*wE+1*wN];
+ const px=cv.width/W,com=u=>{gl.uniformMatrix3fv(u.uRot,false,rot);gl.uniform2f(u.uRes,W,Ht);gl.uniform2f(u.uCen,cx,cy);gl.uniform1f(u.uR,rad);gl.uniform1f(u.uU,U)};
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ if(dk>0){gl.disable(gl.DEPTH_TEST);gl.useProgram(B.p);com(B.u);gl.uniform1f(B.u.uDark,dk);gl.uniform1f(B.u.uAtm,ss(.2,.36,p)*(1-U)*(1-ss(.83,.86,p)));gl.uniform1f(B.u.uPx,px);gl.uniform1f(B.u.uT,t);gl.uniform3f(B.u.uHalo,...hal);gl.uniform3f(B.u.uSun,...sun);gl.bindVertexArray(vB);gl.drawArrays(gl.TRIANGLES,0,3)}
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ const fade=1-ss(.905,.95,p);
+ if(bl>0&&fade>0){gl.useProgram(P.p);const u=P.u;com(u);gl.uniform1f(u.uB,bl);gl.uniform1f(u.uA,A);gl.uniform1f(u.uN,N);gl.uniform1f(u.uC,C);gl.uniform1f(u.uT,t);gl.uniform1f(u.uFade,fade);gl.uniform1f(u.uLights,ss(.64,.74,p));gl.uniform1f(u.uTx,1-ss(.835,.87,p));gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tTx);gl.uniform1i(u.tText,5);gl.uniform3f(u.uSun,...sun);
+  ["tDay","tNight","tTopo","tSea","tCloud"].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform1i(u[n],i)});
+  gl.bindVertexArray(vT);gl.drawElements(gl.TRIANGLES,nI,gl.UNSIGNED_INT,0)}
+ // wire globe at the start, page grid at the end
+ const wa=1-ss(.2,.32,p),wb=ss(.86,.92,p)*(1-ss(.955,.995,p)),gA=theme?[.945,.933,.902]:[.08,.08,.08];
+ if(wa+wb>0){gl.useProgram(L3.p);com(L3.u);const d=dk;gl.uniform1f(L3.u.uWr,wb>0?1.004:.985);
+  const c=gA.map((v,i)=>mix(v,[.95,.94,.91][i],d));gl.uniform4f(L3.u.uCol,...c,wb>0?wb*mix(theme?.15:.15,.3,d):wa*mix(.3,.26,d));gl.bindVertexArray(vL);gl.drawArrays(gl.LINES,0,nL)}
+ // first sentence sits on the bare wire globe
+ const ga=1-ss(.125,.2,p);if(ga>0){gl.useProgram(G.p);com(G.u);const g=(a,b)=>a.map((v,i)=>mix(v,b[i],dk));gl.uniform3f(G.u.uInk,...g(theme?[.945,.933,.902]:[.08,.08,.08],[.97,.96,.93]));gl.uniform1f(G.u.uA,ga);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tTx);gl.uniform1i(G.u.tText,5);gl.bindVertexArray(vT);gl.drawElements(gl.TRIANGLES,nI,gl.UNSIGNED_INT,0)}
+ skip.classList.toggle("lt",dk>.5);skip.style.opacity=1-ss(.85,.89,p);skip.style.visibility=p>.89?"hidden":"visible";
+ const b=sec.getBoundingClientRect();nav.classList.toggle("sp",dk>.5&&b.top<=40&&b.bottom>60);
+ document.body.classList.toggle("in-w",b.top<Ht*.45&&b.bottom>Ht*.8);
+}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){load();last=0;if(!raf)raf=requestAnimationFrame(frame)}else{nav.classList.remove("sp");document.body.classList.remove("in-w")}},{rootMargin:"15% 0px"}).observe(sec);
+load();
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
